@@ -593,6 +593,15 @@ _pq = t("exposed_pre_controls").set_index(["event", "outcome"])
 claim("Partners kept: with pre-event controls only, both differences stay within chance and below one point",
       all(_pq.loc[(e, "kept"), "ci_low"] < 0 < _pq.loc[(e, "kept"), "ci_high"] and abs(_pq.loc[(e, "kept"), "effect"]) < 0.01
           for e in ("Neymar", "Saudi")))
+_iw = t("exposed_interval_check").set_index(["event", "outcome"]).ratio
+claim("Kept partners: placebo sales vary more than the standard errors imply (Neymar), matched groups do not (Saudi)",
+      _iw[("Neymar", "kept")] > 1.2 and _iw[("Saudi", "kept")] < 1)
+claim("Kept partners: both intervals still include zero when widened by the placebo ratio",
+      all(abs(_xe.effect) < _iw[(e, "kept")] * (_xe.ci_high - _xe.ci_low) / 2
+          for e, d in (("Neymar", 2017), ("Saudi", 2023))
+          for _xe in [t("exposed_clubs").set_index(["event", "date", "outcome"]).loc[(e, d, "kept")]]))
+_rl = pd.read_csv(TAB.parent / "data" / "processed" / "clubs.csv")
+claim("Each club has one league for all seasons", _rl.club_id.is_unique and "season" not in _rl.columns)
 claim("Clubs reached keep about the same share of partners at both dates, more than other clubs",
       abs(_pq.loc[("Neymar", "kept"), "mean_exposed"] - _pq.loc[("Saudi", "kept"), "mean_exposed"]) < 0.01
       and all(_pq.loc[(e, "kept"), "mean_exposed"] > _pq.loc[(e, "kept"), "mean_other"] for e in ("Neymar", "Saudi")))

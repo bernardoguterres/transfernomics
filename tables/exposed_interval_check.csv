@@ -1,0 +1,9 @@
+event,outcome,n_placebo,sd_effects,median_se,ratio
+Saudi,kept,200,0.007133,0.007944,0.897934
+Saudi,clustering,200,0.005922,0.00507,1.168078
+Saudi,two_way,200,0.00652,0.006614,0.98581
+Saudi,partners,200,0.039466,0.036491,1.081517
+Neymar,kept,79,0.01618,0.011681,1.385174
+Neymar,clustering,79,0.009954,0.007283,1.366812
+Neymar,two_way,79,0.012424,0.009103,1.364929
+Neymar,partners,79,0.058965,0.048168,1.224157

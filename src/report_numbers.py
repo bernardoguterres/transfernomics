@@ -602,6 +602,8 @@ for _k, _e, _d in (("ExNey", "Neymar", 2017), ("ExSa", "Saudi", 2023)):
               _k + "KeptMean": pct(r.mean_other), _k + "N": f0(r.n_exposed), _k + "All": f0(r.n_clubs)})
 _eb = t("exposed_pre_controls").query("outcome == 'kept'").set_index("event")
 M.update(PreNeyKept=_pp(_eb.effect["Neymar"]), PreSaKept=_pp(_eb.effect["Saudi"]), PreKeptReached=pct(_eb.mean_exposed["Saudi"]))
+_iw = t("exposed_interval_check").query("outcome == 'kept'").set_index("event").ratio
+M.update(ExNeyWide=f1(_iw["Neymar"]), ExSaWide=f1(_iw["Saudi"]))
 _ld = t("exposed_lead_change").iloc[0]
 M.update(ExSaLead=_pp(_ld.change), ExSaLeadCI=f"[{_pp(_ld.ci_low)}, {_pp(_ld.ci_high)}]", ExSaFall=f0(-100 * _ex.loc[("Saudi", 2023, "kept"), "ci_low"]))
 _ee = _ex.xs("kept", level="outcome").loc["Saudi"].drop(2023).effect

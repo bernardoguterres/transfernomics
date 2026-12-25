@@ -59,9 +59,10 @@ def matched_group(seed):
     pick = set(np.concatenate([rng.choice(other.index[bins == b], n, replace=False) for b, n in need.items()]))
     c = club_changes(df, league, 2023, drop=pick)
     c = c[~c.club.isin(SAUDI)]
-    return exposure_effect(c, sellers_to(df, pick, 2023)).effect
+    return exposure_effect(c, sellers_to(df, pick, 2023))
 
-saudi_placebo = pd.DataFrame([matched_group(s) for s in range(N_SETS)])
+saudi_sets = [matched_group(s) for s in range(N_SETS)]
+saudi_placebo = pd.DataFrame([e.effect.rename(s) for s, e in enumerate(saudi_sets)])
 
 # %% [markdown]
 # ## Neymar and the other large sales
@@ -84,6 +85,22 @@ effects = {i: sale_effect(i) for i in sales.index}
 ney = sales.index[sales.player_name.str.contains("Neymar") & (sales.season == 2017)][0]
 rows.append(effects[ney].assign(event="Neymar", date=2017).reset_index())
 sale_placebo = pd.DataFrame({i: e.effect for i, e in effects.items() if i != ney}).T
+
+# %% [markdown]
+# **Are the intervals wide enough?** Clubs that trade with each other are not independent, which standard errors clustered
+# by league capture only in part. If they were too small, the effects of the placebos would vary more than they imply.
+
+# %%
+def spread(tables):
+    """Standard deviation of the placebo effects, and the median standard error reported for them."""
+    effect = pd.DataFrame([e.effect for e in tables])
+    se = pd.DataFrame([(e.ci_high - e.ci_low) / (2 * 1.959964) for e in tables])
+    return pd.DataFrame({"n_placebo": len(tables), "sd_effects": effect.std(), "median_se": se.median(),
+                         "ratio": effect.std() / se.median()})
+width = pd.concat({"Saudi": spread(saudi_sets), "Neymar": spread([e for i, e in effects.items() if i != ney])},
+                  names=["event", "outcome"]).reset_index()
+width.round(6).to_csv(style.TAB / "exposed_interval_check.csv", index=False)
+width.round(3)
 
 # %%
 # The same two comparisons with controls from before the date only: the number of partners after it could itself be an

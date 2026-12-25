@@ -20,7 +20,9 @@ flowing through it?
   clubs that Neymar's fee reached. Twelve seasons limit statistical power: none of the 26 event tests survives correction for multiple tests.
 * Missing records can create a result. The main dataset has no transfers for more than half of its players. On it
   alone, two-way trading doubled at Neymar's date and passed every check; with the missing players added it fails.
-* Clubs that the money reached went back to earlier partners as often as similar clubs did, after both events.
+* Clubs that the money reached went back to earlier partners as often as similar clubs did, after both events. Clubs that
+  trade with each other are not independent, so each difference is also ranked among placebos; the interval at Neymar's
+  date is probably too narrow (`tables/exposed_interval_check.csv`).
 * Between the events, structure also changed at 2022/23, the season Ronaldo moved: clubs with similar numbers of partners
   traded more with each other. It is as large without the Saudi clubs and comes mostly from links that involve Big-5
   clubs (`tables/break_by_league.csv`). Paths also became shorter, but no more than in random networks with the same
@@ -44,7 +46,7 @@ flowing through it?
   clubs pay large fees but earn little back. Of 163 players who left, 18 earned a recorded fee.
 * Russia is a similar case: its clubs paid 7–10% of all fees in each season from 2010/11 to 2013/14 and ranked second
   in 2012/13, but under 1% by 2015/16 (`tables/history_leagues.csv`).
-* Saudi clubs resell fewer players for a fee than other clubs would resell the same players. Using
+* Saudi clubs resell fewer players for a recorded fee than other clubs would resell the same players. Using
   the rest of the market as a null model (a logistic resale model on age, fee, market value,
   position, league tier and season), Saudi clubs resold 4 of 50 players bought in 2023/24 for a fee
   within two years, against 10.2 expected (95% prediction interval 5–16, p = 0.01; `tables/resale_checks.csv`); 18 of the 162 departures that the model covers earned a fee, against 41.0
@@ -111,6 +113,7 @@ free-agent gaps (*club → Without Club → club*) into direct moves; map youth/
 their parent club (by name, main destination, or main trading partner with a matching name); detect and remove loans.
 Loans are recognised by the player's return, so about 490 loans of 2025/26 that were still running still count as
 permanent moves, nearly all of them free; `src/unfinished_loans.py` shows that no main result depends on them.
+Each club has one league for all seasons (the one listed in the dataset), so promotion and relegation are ignored.
 
 ## Reproduce
 
