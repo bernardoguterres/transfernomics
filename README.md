@@ -184,8 +184,8 @@ period from 2009/10 (`tables/history_*.csv`).
 
 * Every result quoted in the report is a LaTeX macro generated from `tables/` by
   `src/report_numbers.py`, so each one can be traced to the notebook that produced it.
-* `src/check_claims.py` encodes the report's key qualitative statements (e.g. "behind only the
-  Premier League", "more than half") as assertions on the outputs and fails if any no longer holds.
+* `src/check_claims.py` encodes the report's key qualitative statements (e.g. "stayed in the
+  bottom half", "on every set of clubs") as assertions on the outputs and fails if any no longer holds.
 * The methods are unit-tested on synthetic inputs with known answers (`tests/`): degree preservation
   of the null models, money conservation in the cascade, loan and free-agent detection, metrics.
 * The focal fees are fact-checked against press reports (`tables/fact_check.csv`, with sources), and

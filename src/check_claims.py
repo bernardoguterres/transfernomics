@@ -1,7 +1,7 @@
 """Check every qualitative claim made in report/main.tex against the analysis outputs.
 
 The report quotes numbers through generated macros (src/report_numbers.py), but words such as
-"behind only the Premier League" or "more than half" are prose. Each such claim is encoded here as
+"stayed in the bottom half" or "on every set of clubs" are prose. Each such claim is encoded here as
 an assertion on tables/*.csv, so that if the data or the analysis change, a claim that is no longer
 true makes this script fail instead of silently surviving into the submitted report.
 
