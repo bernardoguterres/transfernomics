@@ -1,0 +1,33 @@
+metric,unit,event,delta,rank_baseline,rank_tracked,rank_balanced,passes
+log_fees,fair,Neymar,0.30849231560218393,5,5,5,False
+log_fees,fair,Ronaldo,0.439272860138741,2,2,4,False
+log_fees,grows with the market,Neymar,1.8953907494999997,6,5,5,False
+log_fees,grows with the market,Ronaldo,3.630106399499999,2,2,2,True
+reciprocity_x,fair,Neymar,0.006324480699211495,3,1,2,False
+reciprocity_x,fair,Ronaldo,-0.00264791741030785,6,4,5,False
+reciprocity_x,grows with the market,Neymar,3.524986526082813,2,2,3,False
+reciprocity_x,grows with the market,Ronaldo,-0.5485033303564286,8,9,7,False
+clustering_x,fair,Neymar,0.0071749515967547,1,1,2,True
+clustering_x,fair,Ronaldo,0.0024492023034655003,6,3,9,False
+clustering_x,grows with the market,Neymar,3.967675110883544,1,2,1,True
+clustering_x,grows with the market,Ronaldo,1.6690091171198613,6,1,6,False
+assortativity_x,fair,Neymar,-0.017636353687624645,5,2,6,False
+assortativity_x,fair,Ronaldo,-0.012020288675399005,6,4,1,False
+assortativity_x,grows with the market,Neymar,-0.07106924807845694,9,5,9,False
+assortativity_x,grows with the market,Ronaldo,0.5640269663466668,6,2,2,False
+rich_club20_x,fair,Neymar,-0.0005421052631578924,8,4,4,False
+rich_club20_x,fair,Ronaldo,-0.0018263157894737037,6,9,2,False
+rich_club20_x,grows with the market,Neymar,0.007424612896999694,9,4,5,False
+rich_club20_x,grows with the market,Ronaldo,-0.07872337318434575,7,7,2,False
+modularity_x,fair,Neymar,-0.0015639222046533452,9,6,9,False
+modularity_x,fair,Ronaldo,0.027551445259825752,1,2,5,False
+modularity_x,grows with the market,Neymar,0.42680534718101093,9,9,8,False
+modularity_x,grows with the market,Ronaldo,9.012740688178482,1,1,5,False
+avg_path_x,fair,Neymar,-0.053098385137924975,6,6,7,False
+avg_path_x,fair,Ronaldo,0.034329935992647886,7,7,3,False
+avg_path_x,grows with the market,Neymar,-1.0044711842788647,9,9,7,False
+avg_path_x,grows with the market,Ronaldo,2.392366607338891,6,2,3,False
+giant_frac_x,fair,Neymar,-0.00858384469113821,6,7,9,False
+giant_frac_x,fair,Ronaldo,0.027024949106183582,2,2,5,False
+giant_frac_x,grows with the market,Neymar,-2.137540878034865,2,9,8,False
+giant_frac_x,grows with the market,Ronaldo,0.7105214317539996,6,1,7,False

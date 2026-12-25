@@ -1,0 +1,35 @@
+club_a,club_b,league_a,league_b,fee_a_to_b_m,fee_b_to_a_m,neymar_funded
+1.FC Nuremberg,Freiburg,L1,L1,0.35,0.5,False
+AC Milan,Juventus,IT1,IT1,12.0,42.0,False
+AC Milan,Atalanta,IT1,IT1,8.4,24.0,False
+Arsenal,Man Utd,GB1,GB1,34.0,34.0,False
+Roma,Sassuolo,IT1,IT1,23.6,10.0,True
+Dortmund,Mönchengladbach,L1,L1,17.0,12.0,True
+Dortmund,Freiburg,L1,L1,4.0,20.0,True
+Dortmund,Barcelona,L1,ES1,148.0,3.0,True
+Mönchengladbach,Young Boys,L1,C1,2.0,12.0,False
+Bayern Munich,Juventus,L1,IT1,16.7,21.0,False
+Everton,Sunderland,GB1,GB1,0.28,28.5,True
+Everton,Burnley,GB1,GB1,1.7,28.5,False
+Liverpool,Hull City,GB1,GB1,4.5,9.0,True
+F. Düsseldorf,Hannover 96,L1,L1,5.88,0.25,False
+Inter,Atalanta,IT1,IT1,6.0,61.2,False
+Inter,Sampdoria,IT1,IT1,20.5,34.0,False
+Slavia Praha,Slovan Liberec,TS1,TS1,0.18,1.0,False
+Feyenoord,Heerenveen,NL1,NL1,1.2,8.8,False
+Genoa,Spezia Calcio,IT1,IT1,0.25,0.85,False
+AJ Auxerre,FC Lorient,FR1,FR1,1.5,0.85,False
+FC Dinamo,Hajduk Split,RO1,KR1,0.5,0.05,True
+Bari,Fiorentina,untracked,IT1,1.9,1.0,False
+PSV,Vitesse,NL1,NL1,0.45,0.4,True
+Juventus,Cagliari,IT1,IT1,9.4,4.5,False
+Juventus,SPAL,IT1,IT1,2.0,2.1,False
+Juventus,Pescara,IT1,IT1,4.2,9.3,False
+Middlesbrough,Norwich,GB1,GB1,1.1,5.65,False
+Le Havre AC,Lyon,FR1,FR1,5.0,1.5,False
+Newcastle,Norwich,GB1,GB1,3.8,11.3,False
+Atalanta,Cesena,IT1,IT1,0.66,1.68,False
+Sampdoria,Cagliari,IT1,IT1,2.26,9.0,False
+Lille,Angers SCO,FR1,FR1,2.0,18.0,False
+Wisla Plock,Jagiellonia,PL1,PL1,0.05,0.025,False
+Swansea,Hull City,GB1,GB1,3.3,16.3,False

@@ -1,0 +1,6 @@
+window,infomap_modules,codelength,louvain_modularity,im_saudi_in_main_module,im_n_saudi_modules,im_module_size,im_module_share_saudi,im_module_top_other_leagues,lv_saudi_in_main_module,lv_n_saudi_modules,lv_module_size,lv_module_share_saudi,lv_module_top_other_leagues
+neymar_pre,738,8.209113501131405,0.6945569470420295,0.2,9,12,0.25,untracked 75%,0.3333333333333333,6,486,0.0102880658436214,"untracked 85%, FR1 7%, BE1 5%"
+neymar_post,753,8.466346368275897,0.6896885472681369,0.35294117647058826,8,20,0.3,"untracked 65%, JAP1 5%",0.7647058823529411,3,83,0.1566265060240964,"untracked 82%, SE1 1%, NO1 1%"
+ronaldo_pre,740,8.628519927808254,0.6721429817256268,0.75,5,34,0.4411764705882353,untracked 56%,0.9,3,158,0.11392405063291139,untracked 89%
+ronaldo_post,680,8.719446848558452,0.6551828382885734,1.0,1,57,0.3684210526315789,untracked 63%,1.0,1,221,0.09502262443438914,untracked 90%
+persistence,570,8.029452605153104,0.6195959480769982,0.9047619047619048,3,38,0.5,"untracked 47%, ES1 3%",1.0,1,152,0.13815789473684212,"untracked 84%, ES1 1%, PO1 1%"

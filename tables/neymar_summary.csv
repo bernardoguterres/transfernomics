@@ -1,0 +1,16 @@
+,0
+cascade_clubs,231.0
+cascade_leagues,27.0
+cascade_multiplier,3.2735928682702005
+cascade_recirculated_m,726.7376167559845
+cascade_clubs_under_1m,121.0
+cascade_depth,6.0
+baseline_n,99.0
+resid_pct_clubs,0.8686868686868687
+resid_pct_money,0.9797979797979798
+baseline_fee_elasticity,0.4926606044462263
+did_obs,-0.06600855213402546
+placebo_mean,0.06472504790114215
+placebo_sd,0.06587025544150756
+placebo_p,0.9751243781094527
+n_did,5662.0

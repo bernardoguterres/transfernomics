@@ -1,0 +1,7 @@
+,Neymar cascade: clubs reached,Neymar cascade: multiplier,Neymar: Gini step (rank/9),Saudi sink index 23/24,Saudi spending rank 23/24,Ronaldo: non-Big-5 share step (rank/9),Ronaldo: modularity step (rank/9)
+Baseline,231,3.2735928682702005,+0.007 (2),0.9702942746426185,2.0,+0.089 (1),+0.028 (1)
+Tracked clubs only,183,3.554344059566851,-0.001 (9),0.9819861280036817,2.0,+0.091 (1),+0.025 (2)
+Balanced panel (≥10 seasons),170,3.5362828206812793,-0.005 (6),0.9985810183921847,3.0,+0.079 (1),+0.011 (5)
+Loans kept,233,3.2705945275330564,+0.007 (2),0.970318120594806,2.0,+0.089 (1),+0.016 (2)
+No free-agent bridging,231,3.2735928682702005,+0.007 (2),0.9702942746426185,2.0,+0.089 (1),+0.025 (2)
+All youth moves dropped,230,3.2735928682702005,+0.008 (2),0.9702942746426185,2.0,+0.089 (1),+0.025 (1)

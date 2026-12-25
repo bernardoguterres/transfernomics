@@ -1,0 +1,9 @@
+event,shock,largest_feasible_f,f_flagged,links_flagged,f_p05,f_q05
+Neymar,reciprocity,0.1,0.005,8.0,0.05,
+Neymar,clustering,0.1,0.0,0.0,0.03,
+Neymar,modularity,0.1,0.05,78.0,0.075,
+Neymar,rich_club20,0.1,0.02,30.0,,
+Ronaldo,reciprocity,0.1,0.02,46.0,0.03,
+Ronaldo,clustering,0.1,0.05,114.0,0.075,
+Ronaldo,modularity,0.1,0.05,114.0,0.01,
+Ronaldo,rich_club20,0.075,0.01,22.0,0.05,

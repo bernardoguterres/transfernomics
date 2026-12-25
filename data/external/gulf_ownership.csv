@@ -1,0 +1,27 @@
+club_id,club,group,owner_country,start,end,source,note
+281,Man City,"state (Abu Dhabi, ADUG/CFG)",UAE,2008-09-01,,https://www.atlanticcouncil.org/blogs/menasource/many-european-soccer-teams-are-owned-by-gulf-states-but-why/,
+583,PSG,state (Qatar Sports Investments),Qatar,2011-06-30,,https://www.atlanticcouncil.org/blogs/menasource/many-european-soccer-teams-are-owned-by-gulf-states-but-why/,
+762,Newcastle United,state (PIF),Saudi Arabia,2021-10-07,,https://www.atlanticcouncil.org/blogs/menasource/many-european-soccer-teams-are-owned-by-gulf-states-but-why/,
+1114,Al-Hilal,saudi_state (PIF 75%),Saudi Arabia,2023-06-05,,https://www.sportspro.com/news/saudi-pro-league-pif-al-nassr-hilal-ittihad-ahli-takeover-privatisation-aramco-neom/,
+18544,Al-Nassr,saudi_state (PIF 75%),Saudi Arabia,2023-06-05,,https://www.sportspro.com/news/saudi-pro-league-pif-al-nassr-hilal-ittihad-ahli-takeover-privatisation-aramco-neom/,"Ronaldo signed Dec 2022, before the takeover"
+8023,Al-Ittihad,saudi_state (PIF 75%),Saudi Arabia,2023-06-05,,https://www.sportspro.com/news/saudi-pro-league-pif-al-nassr-hilal-ittihad-ahli-takeover-privatisation-aramco-neom/,
+18487,Al-Ahli,saudi_state (PIF 75%),Saudi Arabia,2023-06-05,,https://www.sportspro.com/news/saudi-pro-league-pif-al-nassr-hilal-ittihad-ahli-takeover-privatisation-aramco-neom/,
+26069,Al-Qadsiah,saudi_state (Aramco),Saudi Arabia,2023-06-05,,https://www.sportspro.com/news/saudi-pro-league-pif-al-nassr-hilal-ittihad-ahli-takeover-privatisation-aramco-neom/,
+34911,Neom SC,saudi_state (NEOM),Saudi Arabia,2023-06-05,,https://www.sportspro.com/news/saudi-pro-league-pif-al-nassr-hilal-ittihad-ahli-takeover-privatisation-aramco-neom/,sources differ on which club NEOM took (Al-Suqoor vs Saudi Falcon)
+12321,Girona,cfg,UAE,2017-08-23,,,CFG club; date not re-checked here
+1095,Troyes,cfg,UAE,2020-09-01,,https://www.atlanticcouncil.org/blogs/menasource/many-european-soccer-teams-are-owned-by-gulf-states-but-why/,
+458,Palermo,cfg,UAE,2022-07-04,,https://www.atlanticcouncil.org/blogs/menasource/many-european-soccer-teams-are-owned-by-gulf-states-but-why/,
+40058,NYCFC,cfg,UAE,2013-05-21,,,date not re-checked here
+25580,Melbourne City,cfg,UAE,2014-01-23,,,date not re-checked here
+10010,Bahia,cfg,UAE,2023-05-01,,,date not re-checked here
+5026,Lommel,cfg,UAE,2020-05-01,,,date not re-checked here
+45274,Mumbai City,cfg,UAE,2019-11-28,,,date not re-checked here
+37535,Montevideo City Torque,cfg,UAE,2017-04-01,,,date not re-checked here
+1245,KAS Eupen,"state (Aspire, then QSI)",Qatar,2012-06-01,,https://www.brusselstimes.com/1875405/qatari-psg-owner-acquires-a-belgian-club,Aspire from June 2012; QSI from Dec 2025
+1084,Málaga,private (Sheikh Abdullah Al-Thani),Qatar,2010-06-11,2020-02-01,,dates not re-checked here; court administration from 2020
+350,Sheffield United,private (Prince Abdullah bin Musaid),Saudi Arabia,2013-09-01,2023-12-29,,"50% from 2013, sole owner 2019; dates not re-checked here"
+3302,UD Almería,"private (Turki Al-Sheikh, then SMC Group)",Saudi Arabia,2019-08-01,,https://www.udalmeriasad.com/en/news/la-propiedad-total-del-club-es-transferida-a-un-grupo-de-inversion-saudi-liderado-por-smc-group,SMC Group (Saudi) from Jan 2026
+399,Leeds United,private (GFH Capital),Bahrain,2012-12-21,2014-04-10,,dates not re-checked here
+703,Nottingham Forest,private (Al-Hasawi family),Kuwait,2012-07-11,2017-05-17,https://www.thescore.com/eng_fed/news/2577561,
+1075,SC Braga,minority (QSI ~22%),Qatar,2022-12-01,,,minority stake; excluded from tests
+10004,Paris FC,minority (Bahrain),Bahrain,2020-07-01,,,minority stake; excluded from tests; not re-checked

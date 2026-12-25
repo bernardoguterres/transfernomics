@@ -1,0 +1,797 @@
+club_id,long_name,league,group
+10,Arminia Bielefeld,L1,Big-5
+10004,Paris FC,FR1,Big-5
+10010,Esporte Clube Bahia,BRA1,Other tracked
+1003,Leicester City,GB1,Big-5
+1005,US Lecce,IT1,Big-5
+10090,Asociación Deportivo Pasto,COL1,Other tracked
+10093,Independiente Medellín,COL1,Other tracked
+1010,Watford FC,GB1,Big-5
+1011,Halmstads BK,SE1,Other tracked
+10217,Sarpsborg 08 Fotballforening,NO1,Other tracked
+1022,Cerezo Osaka,JAP1,Other tracked
+1023,Sociedade Esportiva Palmeiras,BRA1,Other tracked
+1025,Bologna Football Club 1909,IT1,Big-5
+1029,Club Atlético Vélez Sársfield,ARG1,Other tracked
+1030,Asociación Atlética Argentinos Juniors,ARG1,Other tracked
+1031,Luton Town,GB1,Big-5
+1032,Reading FC,GB1,Big-5
+1038,UC Sampdoria,IT1,Big-5
+1039,Queens Park Rangers,GB1,Big-5
+1041,Olympique Lyon,FR1,Big-5
+1044,Djurgårdens Idrottsförening,SE1,Other tracked
+1047,Como 1907,IT1,Big-5
+10484,Kasimpasa,TR1,Other tracked
+1049,Valencia CF,ES1,Big-5
+10492,Esporte Clube Juventude,BRA1,Other tracked
+105,SV Darmstadt 98,L1,Big-5
+1050,Villarreal CF,ES1,Big-5
+10503,Deportes Tolima,COL1,Other tracked
+10511,CA San Martín (San Juan),ARG1,Other tracked
+1053,Aalborg BK,DK1,Other tracked
+1057,Bryne FK,NO1,Other tracked
+1059,Hammarby IF,SE1,Other tracked
+1061,Los Angeles Galaxy,MLS1,Other tracked
+1062,S-Pulse,JAP1,Other tracked
+1063,Viborg FF,DK1,Other tracked
+1066,Nagoya Grampus Eight,JAP1,Other tracked
+10690,Zorya Lugansk,UKR1,Other tracked
+1071,Wigan Athletic,GB1,Big-5
+1075,SC Braga,PO1,Other tracked
+1082,LOSC Lille,FR1,Big-5
+1083,FK Rostov,RU1,Other tracked
+1084,Málaga CF,ES1,Big-5
+1085,Vitória Setúbal FC,PO1,Other tracked
+10870,Fortaleza Esporte Clube,BRA1,Other tracked
+1090,AZ Alkmaar,NL1,Other tracked
+1091,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,GR1,Other tracked
+1092,Idrottsföreningen  Brommapojkarna,SE1,Other tracked
+1095,ESTAC Troyes,FR1,Big-5
+1096,Royal Antwerp FC,BE1,Other tracked
+10997,Clube do Remo,BRA1,Other tracked
+11,Arsenal FC,GB1,Big-5
+1100,Sportsklubben Brann,NO1,Other tracked
+1101,Idrottsföreningen Elfsborg,SE1,Other tracked
+110302,Avs Futebol,PO1,Other tracked
+1106,Club de Gimnasia y Esgrima La Plata,ARG1,Other tracked
+1108,Deportivo Alavés,ES1,Big-5
+1109,BK Häcken,SE1,Other tracked
+1110,Huddersfield Town,GB1,Big-5
+11126,Mordovia Saransk (-2020),RU1,Other tracked
+11127,Ural Yekaterinburg,RU1,Other tracked
+1114,Al-Hilal Saudi Football Club,SA1,Saudi
+11141,Toronto FC,MLS1,Other tracked
+1118,Örgryte IS,SE1,Other tracked
+11194,NK Lokomotiva Zagreb,KR1,Other tracked
+1123,Norwich City,GB1,Big-5
+1124,Fakel Voronezh,RU1,Other tracked
+11282,Alanyaspor,TR1,Other tracked
+1132,Burnley FC,GB1,Big-5
+11380,ASFC Buzau (2016-2025),RO1,Other tracked
+114,Beşiktaş Jimnastik Kulübü,TR1,Other tracked
+1146,Club Necaxa,MEX1,Other tracked
+1147,AC Ajaccio,FR1,Big-5
+1148,Brentford FC,GB1,Big-5
+114977,San Diego Football Club,MLS1,Other tracked
+1158,FC Lorient,FR1,Big-5
+1159,AS Nancy-Lorraine,FR1,Big-5
+1160,Nîmes Olympique,FR1,Big-5
+1162,SM Caen,FR1,Big-5
+11648,Independiente Santa Fe,COL1,Other tracked
+11688,Giresunspor,TR1,Other tracked
+1177,Silkeborg IF,DK1,Other tracked
+11831,Club Atlético Tigre,ARG1,Other tracked
+118373,Auckland FC,AUS1,Other tracked
+1184,KRC Genk,BE1,Other tracked
+11854,Junior FC,COL1,Other tracked
+1186,Torpedo Moscow,RU1,Other tracked
+1191,Falkirk FC,SC1,Other tracked
+12,Associazione Sportiva Roma,IT1,Big-5
+120,Kocaelispor,TR1,Other tracked
+121,FK Dinamo Moskva,RU1,Other tracked
+1210,US Livorno 1915,IT1,Big-5
+12179,Club Sportivo Independiente Rivadavia,ARG1,Other tracked
+122,Sportklub Puntigamer Sturm Graz,A1,Other tracked
+12301,Club Atlético Aldosivi,ARG1,Other tracked
+12321,Girona FC,ES1,Big-5
+1234,Club Atlético Independiente de Avellaneda,ARG1,Other tracked
+1236,Östers IF,SE1,Other tracked
+1237,Brighton & Hove Albion,GB1,Big-5
+124,Rangers FC,SC1,Other tracked
+1241,Livingston FC,SC1,Other tracked
+12438,Volga Nizhniy Novgorod (- 2016),RU1,Other tracked
+1244,CD Leganés,ES1,Big-5
+1245,KAS Eupen,BE1,Other tracked
+12454,Club Atlético Sarmiento,ARG1,Other tracked
+1247,Colorado Rapids,MLS1,Other tracked
+12574,CD Godoy Cruz Antonio Tomba,ARG1,Other tracked
+126,Caykur Rizespor,TR1,Other tracked
+1268,ADO Den Haag,NL1,Other tracked
+1269,PEC Zwolle,NL1,Other tracked
+127,SC Paderborn 07,L1,Big-5
+128,AO Xanthi,GR1,Other tracked
+1283,FC Emmen,NL1,Other tracked
+1286,Club Atlético Newell’s Old Boys,ARG1,Other tracked
+1293,Tromsø Idrettslag,NO1,Other tracked
+13,Atlético de Madrid,ES1,Big-5
+130,Parma Calcio 1913,IT1,Big-5
+1301,CS Marítimo,PO1,Other tracked
+1304,Heracles Almelo,NL1,Other tracked
+131,FC Barcelona,ES1,Big-5
+132,NAC Breda,NL1,Other tracked
+1321,SK Dynamo Ceske Budejovice,TS1,Other tracked
+1322,FK Jablonec,TS1,Other tracked
+133,SC Cambuur Leeuwarden,NL1,Other tracked
+13353,Club Tijuana,MEX1,Other tracked
+13726,MFK Karvina,TS1,Other tracked
+1387,Siena FC,IT1,Big-5
+1390,Cagliari Calcio,IT1,Big-5
+14,Austria Vienna,A1,Other tracked
+1403,Santos Laguna,MEX1,Other tracked
+141,Galatasaray,TR1,Other tracked
+1411,RAEC Mons (- 2015),BE1,Other tracked
+1416,Amiens SC,FR1,Big-5
+14171,Thonon Évian Grand Genève FC,FR1,Big-5
+1418,Club Atlético Rosario Central,ARG1,Other tracked
+142,Real Zaragoza,ES1,Big-5
+1420,Angers SCO,FR1,Big-5
+1421,Stade Reims,FR1,Big-5
+1423,Valenciennes FC,FR1,Big-5
+1426,VVV-Venlo,NL1,Other tracked
+1429,Cesena FC,IT1,Big-5
+1434,SC Telstar,NL1,Other tracked
+1435,Go Ahead Eagles,NL1,Other tracked
+1436,SC Beira-Mar,PO1,Other tracked
+144,HNK Rijeka,KR1,Other tracked
+1444,Racing Club Asociación Civil de Avellaneda,ARG1,Other tracked
+1455,FC Dordrecht,NL1,Other tracked
+14554,Club Atlético Tucumán,ARG1,Other tracked
+14589,FC Orenburg,RU1,Other tracked
+14602,Asociación Atlética Estudiantes,ARG1,Other tracked
+14649,Boyacá Chicó FC,COL1,Other tracked
+1465,GD Estoril Praia,PO1,Other tracked
+1467,Göztepe,TR1,Other tracked
+14680,Unión Magdalena,COL1,Other tracked
+14687,Club Atlético Gimnasia y Esgrima de Mendoza,ARG1,Other tracked
+148,Tottenham Hotspur,GB1,Big-5
+1496,FK Pardubice,TS1,Other tracked
+15,Bayer 04 Leverkusen,L1,Big-5
+150,Real Betis Balompié,ES1,Big-5
+1506,Kardemir Karabükspor,TR1,Other tracked
+1519,Dundee United FC,SC1,Other tracked
+152,Samsunspor,TR1,Other tracked
+15276,FK Spartak Subotica,SER1,Other tracked
+1531,Elche CF,ES1,Big-5
+1533,SD Eibar,ES1,Big-5
+157,KAA Gent,BE1,Other tracked
+159,Red Star Belgrade,SER1,Other tracked
+15906,Termalica Bruk-Bet Nieciecza Klub Sportowy,PL1,Other tracked
+16,Borussia Dortmund,L1,Big-5
+162,AS Monaco,FR1,Big-5
+16239,Desna Chernigiv,UKR1,Other tracked
+16245,FK Sevastopol (- 2014),UKR1,Other tracked
+16247,PFK Stal Kamyanske (-2018),UKR1,Other tracked
+1627,Catania FC,IT1,Big-5
+167,FC Augsburg,L1,Big-5
+16704,FK Krasnodar,RU1,Other tracked
+16795,Granada CF,ES1,Big-5
+168,Zaglebie Lubin,PL1,Other tracked
+169,Panionios Athens,GR1,Other tracked
+170,Rapid Vienna,A1,Other tracked
+172,Royal Charleroi Sporting Club,BE1,Other tracked
+17209,Al-Wehda FC,SA1,Saudi
+173,Odense Boldklub,DK1,Other tracked
+17425,Internacional de Bogotá,COL1,Other tracked
+1775,Club Atlético San Lorenzo de Almagro,ARG1,Other tracked
+17776,Associação Chapecoense de Futebol,BRA1,Other tracked
+18,Borussia Mönchengladbach,L1,Big-5
+180,Southampton FC,GB1,Big-5
+1804,Deportivo Toluca,MEX1,Other tracked
+18105,PFK Lviv,UKR1,Other tracked
+1829,Instituto Atlético Central Córdoba,ARG1,Other tracked
+18303,FC Oleksandriya,UKR1,Other tracked
+18487,Al-Ahli Saudi Football Club,SA1,Saudi
+18544,Al-Nassr Football Club,SA1,Saudi
+189,Club Atlético Boca Juniors,ARG1,Other tracked
+1894,Hvidovre IF,DK1,Other tracked
+1897,FC Hradec Kralove,TS1,Other tracked
+19,Brescia Calcio,IT1,Big-5
+190,FC Copenhagen,DK1,Other tracked
+192,Roda JC Kerkrade,NL1,Other tracked
+195,Rosenborg Ballklub,NO1,Other tracked
+19657,Vendsyssel FF,DK1,Other tracked
+19684,Jeju SK Football Club,RSK1,Other tracked
+197,AC Sparta Prague,TS1,Other tracked
+19771,Akhisarspor,TR1,Other tracked
+19775,Asociación de Fomento Deportivo Riestra Barrio Colón,ARG1,Other tracked
+19789,Yeni Malatyaspor,TR1,Other tracked
+199,Sport Club Corinthians Paulista,BRA1,Other tracked
+20,Bursaspor,TR1,Other tracked
+200,FC Utrecht,NL1,Other tracked
+20100,FC Vestsjaelland,DK1,Other tracked
+202,FC Groningen,NL1,Other tracked
+2029,Ceará Sporting Club,BRA1,Other tracked
+2036,1. Fußballclub Heidenheim 1846,L1,Big-5
+204,Lierse SK (- 2018),BE1,Other tracked
+20590,Rionegro Águilas,COL1,Other tracked
+206,Bröndby IF,DK1,Other tracked
+2063,Club Atlético Huracán,ARG1,Other tracked
+20698,Balikesirspor,TR1,Other tracked
+2079,Veria NPS,GR1,Other tracked
+20887,FK Jedinstvo Ub,SER1,Other tracked
+209,Club Atlético River Plate,ARG1,Other tracked
+210,Grêmio Foot-Ball Porto Alegrense,BRA1,Other tracked
+21101,Kristiansund Ballklubb,NO1,Other tracked
+2118,Wisla Plock,PL1,Other tracked
+2125,Esporte Clube Vitória,BRA1,Other tracked
+21459,Gangwon Football Club,RSK1,Other tracked
+2157,FC Blau-Weiss Linz,A1,Other tracked
+218,San Jose Earthquakes,MLS1,Other tracked
+21957,AO Platanias,GR1,Other tracked
+21975,Football Club Mito HollyHock,JAP1,Other tracked
+221,Santos Futebol Clube,BRA1,Other tracked
+22110,FC Helsingör,DK1,Other tracked
+22171,Fagiano Okayama Sports Club,JAP1,Other tracked
+2227,SK Tavriya Simferopol ( - 2022),UKR1,Other tracked
+223,HNK Sibenik,KR1,Other tracked
+22381,Al-Raed SFC,SA1,Saudi
+2239,US Cremonese,IT1,Big-5
+2241,Kashima Antlers FC,JAP1,Other tracked
+22431,Stal Mielec,PL1,Other tracked
+2282,Club Brugge KV,BE1,Other tracked
+2288,Swansea City,GB1,Big-5
+22902,Alianza FC,COL1,Other tracked
+2292,Elazigspor,TR1,Other tracked
+2293,Konyaspor,TR1,Other tracked
+23,Eintracht Braunschweig,L1,Big-5
+2300,Jagiellonia Bialystok,PL1,Other tracked
+2311,"SK Sigma Olomouc, a.s.",TS1,Other tracked
+23184,KFUM-Kameratene Oslo,NO1,Other tracked
+232,FK Spartak Moskva,RU1,Other tracked
+2323,Orduspor,TR1,Other tracked
+234,Feyenoord Rotterdam,NL1,Other tracked
+235,RKC Waalwijk,NL1,Other tracked
+2350,Millonarios FC,COL1,Other tracked
+2352,CD América de Cali,COL1,Other tracked
+23568,Zelvia,JAP1,Other tracked
+23581,V-Varen Nagasaki,JAP1,Other tracked
+23611,Olimpik Donetsk,UKR1,Other tracked
+2362,Slaven Belupo Koprivnica,KR1,Other tracked
+237,RCD Mallorca,ES1,Big-5
+2375,Altay SK,TR1,Other tracked
+238,Lech Poznan,PL1,Other tracked
+2381,Sivasspor,TR1,Other tracked
+23826,RB Leipzig,L1,Big-5
+239,Viking Fotballklubb,NO1,Other tracked
+24,Eintracht Frankfurt,L1,Big-5
+2402,Club Social y Deportivo Defensa y Justicia,ARG1,Other tracked
+2407,CF Monterrey,MEX1,Other tracked
+2410,PFK CSKA Moskva,RU1,Other tracked
+2414,AC Horsens,DK1,Other tracked
+2417,Club Atlético Belgrano,ARG1,Other tracked
+242,FC Winterthur,C1,Other tracked
+2420,Vitória Guimarães SC,PO1,Other tracked
+2423,CD Santa Clara,PO1,Other tracked
+2424,Gil Vicente FC,PO1,Other tracked
+24245,Ümraniyespor,TR1,Other tracked
+2425,Rio Ave FC,PO1,Other tracked
+2431,CF Estrela Amadora,PO1,Other tracked
+2439,Kuban Krasnodar (-2018),RU1,Other tracked
+244,Olympique Marseille,FR1,Big-5
+2440,D.C. United,MLS1,Other tracked
+2441,Athlitiki Enosi Konstantinoupoleos,GR1,Other tracked
+2446,WSG Tirol,A1,Other tracked
+2448,Sporting Gijón,ES1,Big-5
+2451,Inverness Caledonian Thistle FC,SC1,Other tracked
+2457,B SAD,PO1,Other tracked
+24575,HNK Gorica,KR1,Other tracked
+2462,Fluminense Football Club,BRA1,Other tracked
+2477,Karpaty Lviv (-2021),UKR1,Other tracked
+2497,Real Oviedo,ES1,Big-5
+2503,Boavista FC,PO1,Other tracked
+25184,Club Atlético Barracas Central,ARG1,Other tracked
+252,Genoa CFC,IT1,Big-5
+2521,FC Alverca,PO1,Other tracked
+25467,Philadelphia Union,MLS1,Other tracked
+255,Legia Warszawa,PL1,Other tracked
+2553,Kilmarnock FC,SC1,Other tracked
+25580,Melbourne City FC,AUS1,Other tracked
+257,FC St. Gallen 1879,C1,Other tracked
+2578,St. Johnstone FC,SC1,Other tracked
+26,FC Basel 1893,C1,Other tracked
+260,FC Zürich,C1,Other tracked
+26069,Al-Qadsiah Saudi Football Club,SA1,Saudi
+26459,NK Veres Rivne,UKR1,Other tracked
+265,Panathinaikos Athlitikos Omilos,GR1,Other tracked
+266,SV Ried,A1,Other tracked
+267,Idrettsklubben Start,NO1,Other tracked
+2671,PAS Giannina,GR1,Other tracked
+2672,APO Levadiakos Football Club,GR1,Other tracked
+2687,Cádiz CF,ES1,Big-5
+269,Holstein Kiel,L1,Big-5
+2696,PFK Krylya Sovetov Samara,RU1,Other tracked
+2697,Sanfrecce Hiroshima,JAP1,Other tracked
+2698,FC Rubin Kazan,RU1,Other tracked
+27,Bayern Munich,L1,Big-5
+2700,Anzhi Makhachkala ( -2022),RU1,Other tracked
+2703,Spartak Vladikavkaz (-2020),RU1,Other tracked
+2715,RFC Seraing,BE1,Other tracked
+2719,Mjällby Almänna Idrottsförening,SE1,Other tracked
+272,Allmänna Idrottsklubben,SE1,Other tracked
+2722,SPAL,IT1,Big-5
+27221,Al-Fateh Club,SA1,Saudi
+2727,Oud-Heverlee Leuven,BE1,Other tracked
+273,Stade Rennais FC,FR1,Big-5
+2740,Vorskla Poltava,UKR1,Other tracked
+2741,FK Baltika,RU1,Other tracked
+2759,Ross County FC,SC1,Other tracked
+276,Hellas Verona,IT1,Big-5
+2760,Partick Thistle FC,SC1,Other tracked
+2761,FK Haugesund,NO1,Other tracked
+2778,FC Nordsjaelland,DK1,Other tracked
+2783,Metalurg Donetsk (- 2015),UKR1,Other tracked
+2790,FC Lugano,C1,Other tracked
+28095,FK Ufa,RU1,Other tracked
+281,Manchester City,GB1,Big-5
+2817,Strømsgodset IF,NO1,Other tracked
+2832,Gaziantep FK,TR1,Other tracked
+2844,IFK Norrköping,SE1,Other tracked
+2861,KV Oostende,BE1,Other tracked
+28643,SK Beveren,BE1,Other tracked
+28760,SK Austria Klagenfurt,A1,Other tracked
+288,Club Estudiantes de La Plata,ARG1,Other tracked
+28844,Al-Taawoun Football Club,SA1,Saudi
+28893,Puszcza Niepolomice,PL1,Other tracked
+289,Sunderland AFC,GB1,Big-5
+28956,AEL Kalloni,GR1,Other tracked
+29,Everton FC,GB1,Big-5
+290,AJ Auxerre,FR1,Big-5
+2919,AC Monza,IT1,Big-5
+2921,Delfino Pescara 1936,IT1,Big-5
+29228,Royal Excel Mouscron (-2022),BE1,Other tracked
+294,SL Benfica,PO1,Other tracked
+2944,Ankaraspor,TR1,Other tracked
+2969,Dijon FCO,FR1,Big-5
+29700,AFC Unirea 04 Slobozia,RO1,Other tracked
+29831,FCV Farul Constanta,RO1,Other tracked
+2990,Académica Coimbra,PO1,Other tracked
+2995,FC Paços de Ferreira,PO1,Other tracked
+2996,Incheon United Football Club,RSK1,Other tracked
+2999,Hamilton Academical FC,SC1,Other tracked
+3,1.FC Köln,L1,Big-5
+3008,Hull City,GB1,Big-5
+301,FCSB,RO1,Other tracked
+30120,Athlitiki Enosi Kifisias,GR1,Other tracked
+3057,Standard Liège,BE1,Other tracked
+306,SC Heerenveen,NL1,Other tracked
+3060,APS Atromitos Athinon,GR1,Other tracked
+3062,Athens Kallithea,GR1,Other tracked
+30925,Gwangju Football Club,RSK1,Other tracked
+31,Liverpool FC,GB1,Big-5
+31008,Al-Riyadh Saudi Club,SA1,Saudi
+311,Football Club Pohang Steelers,RSK1,Other tracked
+312,FC Dinamo 1948,RO1,Other tracked
+31284,Club Atlético Central Córdoba,ARG1,Other tracked
+3137,FK TSC Backa Topola,SER1,Other tracked
+316,Grazer AK 1902,A1,Other tracked
+31622,Suwon FC,RSK1,Other tracked
+317,FC Twente Enschede,NL1,Other tracked
+32041,Fortaleza CEIF,COL1,Other tracked
+3205,Kayserispor,TR1,Other tracked
+3209,Pendikspor,TR1,Other tracked
+321,FC Sion,C1,Other tracked
+32113,FK IMT Belgrad,SER1,Other tracked
+3216,Mersin Talimyurdu SK,TR1,Other tracked
+322,Yverdon Sport FC,C1,Other tracked
+32328,Al-Najma Sport Club,SA1,Saudi
+324,Pogon Szczecin,PL1,Other tracked
+3268,Casa Pia AC,PO1,Other tracked
+327,NK Osijek,KR1,Other tracked
+33,FC Schalke 04,L1,Big-5
+330,Clube Atlético Mineiro,BRA1,Other tracked
+3302,UD Almería,ES1,Big-5
+331,CA Osasuna,ES1,Big-5
+3325,GD Chaves,PO1,Other tracked
+3327,FC Penafiel,PO1,Other tracked
+3329,FC Famalicão,PO1,Other tracked
+333,Club Atlético Lanús,ARG1,Other tracked
+33328,FK Radnik Surdulica,SER1,Other tracked
+3336,Desportivo Aves (- 2020),PO1,Other tracked
+3349,CD Feirense,PO1,Other tracked
+336,Sporting CP,PO1,Other tracked
+3368,Levante UD,ES1,Big-5
+338,Dynamo Kyiv,UKR1,Other tracked
+3385,Panserraikos Serres,GR1,Other tracked
+339,Dnipro Dnipropetrovsk (-2020),UKR1,Other tracked
+33966,ACSM Politehnica Iasi,RO1,Other tracked
+3426,Esbjerg fB,DK1,Other tracked
+347,FC Metz,FR1,Big-5
+34911,Neom Sports Club,SA1,Saudi
+35,FC St. Pauli,L1,Big-5
+350,Sheffield United,GB1,Big-5
+3508,Zulte Waregem,BE1,Other tracked
+3522,Spezia Calcio,IT1,Big-5
+3524,Clermont Foot 63,FR1,Big-5
+3527,Motor Lublin Spółka Akcyjna,PL1,Other tracked
+353,Lillestrøm Sportsklubb,NO1,Other tracked
+3535,Ulsan Hyundai Football Club,RSK1,Other tracked
+354,KV Mechelen,BE1,Other tracked
+3551,Sportclub Rheindorf Altach,A1,Other tracked
+3558,GFC Ajaccio,FR1,Big-5
+35759,Bucheon Football Club 1995,RSK1,Other tracked
+3592,Kryvbas Kryvyi Rig,UKR1,Other tracked
+36,Fenerbahce,TR1,Other tracked
+3609,Rotor Volgograd,RU1,Other tracked
+36100,Western Sydney Wanderers,AUS1,Other tracked
+3622,IFK Värnamo,SE1,Other tracked
+3631,CF América,MEX1,Other tracked
+3641,Degerfors IF,SE1,Other tracked
+3654,Kalmar Fotbollförening,SE1,Other tracked
+366,Real Valladolid CF,ES1,Big-5
+367,Rayo Vallecano,ES1,Big-5
+368,Sevilla FC,ES1,Big-5
+369,Lyngby Boldklub,DK1,Other tracked
+3690,SKA Khabarovsk,RU1,Other tracked
+3691,Tom Tomsk,RU1,Other tracked
+36922,FK Tekstilac Odzaci,SER1,Other tracked
+370,Aberdeen FC,SC1,Other tracked
+3709,Getafe CF,ES1,Big-5
+371,Celtic FC,SC1,Other tracked
+3711,CD Cruz Azul,MEX1,Other tracked
+3714,Enisey Krasnoyarsk,RU1,Other tracked
+3719,FC Khimki (-2025),RU1,Other tracked
+3725,RFK Akhmat Grozny,RU1,Other tracked
+37255,FK Csikszereda Miercurea Ciuc,RO1,Other tracked
+3729,Arsenal Tula,RU1,Other tracked
+3734,Tokyo Verdy,JAP1,Other tracked
+37624,FC Metaloglobus Bucharest,RO1,Other tracked
+377,FC Baník Ostrava a.s.,TS1,Other tracked
+379,West Ham United,GB1,Big-5
+38,Fortuna Düsseldorf,L1,Big-5
+380,US Salernitana 1919,IT1,Big-5
+3828,Yokohama Marinos,JAP1,Other tracked
+383,PSV Eindhoven,NL1,Other tracked
+3837,Fredrikstad Fotballklubb,NO1,Other tracked
+3840,Adana Demirspor,TR1,Other tracked
+385,Fortuna Sittardia Combinatie,NL1,Other tracked
+38628,Llaneros FC,COL1,Other tracked
+3876,Mirasol Futebol Clube,BRA1,Other tracked
+38898,Football Club Anyang,RSK1,Other tracked
+39,1.FSV Mainz 05,L1,Big-5
+3901,RAAL La Louvière,BE1,Other tracked
+39097,Obolon Kyiv,UKR1,Other tracked
+3911,Stade Brestois 29,FR1,Big-5
+3938,Club Atlético Talleres,ARG1,Other tracked
+3948,Union Saint-Gilloise,BE1,Other tracked
+39536,Al-Orobah FC,SA1,Saudi
+3958,Rakuten Vissel Kobe,JAP1,Other tracked
+39722,Erzurumspor FK,TR1,Other tracked
+398,Società Sportiva Lazio S.p.A.,IT1,Big-5
+399,Leeds United,GB1,Big-5
+3999,PAS Lamia 1964,GR1,Other tracked
+4,1.FC Nuremberg,L1,Big-5
+40,FC Girondins Bordeaux,FR1,Big-5
+4000,Lechia Gdansk,PL1,Other tracked
+40058,New York City Football Club,MLS1,Other tracked
+40188,Atlético de San Luis,MEX1,Other tracked
+403,Willem II Tilburg,NL1,Other tracked
+4035,CF Pachuca,MEX1,Other tracked
+40426,FC Tosno (-2018),RU1,Other tracked
+405,Aston Villa,GB1,Big-5
+4078,Club de Foot Montréal,MLS1,Other tracked
+40812,Universitatea Craiova,RO1,Other tracked
+4083,FC Crotone,IT1,Big-5
+409,Fußballclub Red Bull Salzburg,A1,Other tracked
+41,Hamburger SV,L1,Big-5
+410,Udinese Calcio,IT1,Big-5
+4102,AC Carpi,IT1,Big-5
+41201,PFK Tambov (-2021),RU1,Other tracked
+41231,FK Sochi,RU1,Other tracked
+41274,Beerschot VA,BE1,Other tracked
+41278,ACSC FC Arges,RO1,Other tracked
+4128,Amkar Perm,RU1,Other tracked
+413,LASK,A1,Other tracked
+415,FC Toulouse,FR1,Big-5
+416,Torino FC,IT1,Big-5
+417,OGC Nice,FR1,Big-5
+4171,Benevento Calcio,IT1,Big-5
+4172,Pisa Sporting Club,IT1,Big-5
+418,Real Madrid,ES1,Big-5
+419,GNK Dinamo Zagreb,KR1,Other tracked
+42,Hannover 96,L1,Big-5
+428,Górnik Zabrze,PL1,Other tracked
+4284,Sporting Kansas City,MLS1,Other tracked
+4291,Portland Timbers,MLS1,Other tracked
+4294,SC Farense,PO1,Other tracked
+43,Heart of Midlothian FC,SC1,Other tracked
+430,ACF Fiorentina,IT1,Big-5
+4309,Hamarkameratene,NO1,Other tracked
+432,Chicago Fire Soccer Club,MLS1,Other tracked
+434,FC Luzern,C1,Other tracked
+44,Hertha BSC,L1,Big-5
+44006,Bodrum FK,TR1,Other tracked
+441,Apollon Smyrnis,GR1,Other tracked
+443,Vejle Boldklub,DK1,Other tracked
+4441,Wolfsberger AC,A1,Other tracked
+4467,TSV Hartberg,A1,Other tracked
+447,HNK Hajduk Split,KR1,Other tracked
+448,FK Vojvodina Novi Sad,SER1,Other tracked
+4482,Volyn Lutsk,UKR1,Other tracked
+449,Trabzonspor,TR1,Other tracked
+450,FK Dukla Prague,TS1,Other tracked
+452,BSC Young Boys,C1,Other tracked
+455,FC Rapid 1923,RO1,Other tracked
+456,HNK Vukovar 1991,KR1,Other tracked
+45604,Orlando City Soccer Club,MLS1,Other tracked
+458,Palermo FC,IT1,Big-5
+46,Inter Milan,IT1,Big-5
+4603,Athlitiki Enosi Larisas,GR1,Other tracked
+4633,FK Novi Pazar,SER1,Other tracked
+4645,FK Radnicki 1923 Kragujevac,SER1,Other tracked
+465,St. Mirren FC,SC1,Other tracked
+467,NEC Nijmegen,NL1,Other tracked
+468,Sparta Rotterdam,NL1,Other tracked
+47,Iraklis Thessaloniki,GR1,Other tracked
+472,UD Las Palmas,ES1,Big-5
+475,Sint-Truidense VV,BE1,Other tracked
+4750,SC Olhanense,PO1,Other tracked
+4795,FC Ingolstadt 04,L1,Big-5
+48332,Kolos Kovalivka,UKR1,Other tracked
+48726,Rukh Lviv,UKR1,Other tracked
+49283,FC Juárez,MEX1,Other tracked
+49364,Ingulets Petrove,UKR1,Other tracked
+4941,Club León FC,MEX1,Other tracked
+4959,SC Otelul Galati,RO1,Other tracked
+496,Malmö Fotbollförening,SE1,Other tracked
+4961,Querétaro FC,MEX1,Other tracked
+49702,FK Nizhny Novgorod,RU1,Other tracked
+498,KSC Lokeren (- 2020),BE1,Other tracked
+499,Vitesse Arnhem,NL1,Other tracked
+5,AC Milan,IT1,Big-5
+501,Fotballklubben Bodø/Glimt,NO1,Other tracked
+504,Grasshopper Club Zurich,C1,Other tracked
+50531,Al-Fayha FC,SA1,Saudi
+50532,Damac Football Club,SA1,Saudi
+506,Juventus FC,IT1,Big-5
+511,Dundee FC,SC1,Other tracked
+512,Stoke City,GB1,Big-5
+51663,Atlanta United Football Club,MLS1,Other tracked
+51772,Football Club Cincinnati,MLS1,Other tracked
+51828,Los Angeles Football Club,MLS1,Other tracked
+520,Cercle Brugge,BE1,Other tracked
+5202,Västerås Sportklubb FK,SE1,Other tracked
+5219,AOK Kerkyra,GR1,Other tracked
+5220,GS Ergotelis,GR1,Other tracked
+524,Gaziantepspor (- 2020),TR1,Other tracked
+527,Football Club Lausanne-Sport,C1,Other tracked
+53,OFK Beograd,SER1,Other tracked
+533,TSG 1899 Hoffenheim,L1,Big-5
+5358,SD Huesca,ES1,Big-5
+53646,FK Polissya Zhytomyr,UKR1,Other tracked
+537,S. A. F. Botafogo,BRA1,Other tracked
+54189,RWD Molenbeek,BE1,Other tracked
+543,Wolverhampton Wanderers,GB1,Big-5
+54585,Sepsi OSK Sf. Gheorghe,RO1,Other tracked
+553,Ionikos Nikeas,GR1,Other tracked
+5544,1.FC Slovacko,TS1,Other tracked
+5545,FC Zlin,TS1,Other tracked
+5546,FK Mlada Boleslav,TS1,Other tracked
+5551,Newcastle United Jets,AUS1,Other tracked
+55686,TOV FK Metalist 1925 Kharkiv,UKR1,Other tracked
+5572,Niki Volou,GR1,Other tracked
+56089,Minnesota United FC,MLS1,Other tracked
+5619,Aalesunds Fotballklubb,NO1,Other tracked
+566,Beerschot AC,BE1,Other tracked
+5662,Puebla FC,MEX1,Other tracked
+5689,Cracovia,PL1,Other tracked
+5724,Randers FC,DK1,Other tracked
+5776,FC Fredericia,DK1,Other tracked
+58,RSC Anderlecht,BE1,Other tracked
+58049,FC Hermannstadt,RO1,Other tracked
+5817,Sönderjyske Fodbold,DK1,Other tracked
+5818,Hobro IK,DK1,Other tracked
+583,Paris Saint-Germain,FR1,Big-5
+585,São Paulo Futebol Clube,BRA1,Other tracked
+589,Antalyaspor,TR1,Other tracked
+593,Kyoto Purple Sanga,JAP1,Other tracked
+59358,FK Zeleznicar Pancevo,SER1,Other tracked
+595,SC Bastia,FR1,Big-5
+596,Gamba Osaka,JAP1,Other tracked
+599,NK Varazdin,KR1,Other tracked
+6,Adanaspor,TR1,Other tracked
+60,SC Freiburg,L1,Big-5
+601,KV Kortrijk,BE1,Other tracked
+603,Cardiff City,GB1,Big-5
+605,Aris Thessalonikis,GR1,Other tracked
+60551,SC Dnipro-1,UKR1,Other tracked
+607,Venezia FC,IT1,Big-5
+6070,Al-Khaleej Club (Saihat),SA1,Saudi
+609,Cruzeiro Esporte Clube,BRA1,Other tracked
+60949,Volou Neos Podosferikos Syllogos,GR1,Other tracked
+61,Servette FC,C1,Other tracked
+610,Ajax Amsterdam,NL1,Other tracked
+6107,Morski Związkowy Klub Sportowy Arka Gdynia Spółka Akcyjna,PL1,Other tracked
+6110,Korona Kielce,PL1,Other tracked
+6112,Piast Gliwice,PL1,Other tracked
+614,Clube de Regatas do Flamengo,BRA1,Other tracked
+618,AS Saint-Étienne,FR1,Big-5
+61825,FC Minaj,UKR1,Other tracked
+6195,SSC Napoli,IT1,Big-5
+62,SK Slavia Prague,TS1,Other tracked
+621,Athletic Bilbao,ES1,Big-5
+623,Red Bull New York,MLS1,Other tracked
+626,New England Revolution,MLS1,Other tracked
+63007,LNZ Cherkasy,UKR1,Other tracked
+631,Chelsea FC,GB1,Big-5
+6321,Vancouver Whitecaps FC,MLS1,Other tracked
+63966,Nashville SC,MLS1,Other tracked
+6399,Sandefjord Fotball,NO1,Other tracked
+641,Middlesbrough FC,GB1,Big-5
+6414,Metalist Kharkiv (- 2016),UKR1,Other tracked
+6418,Panetolikos Agrinio,GR1,Other tracked
+642,De Graafschap Doetinchem,NL1,Other tracked
+6429,FC Universitatea Cluj,RO1,Other tracked
+6456,GKS GieKSa Katowice Spółka Akcyjna,PL1,Other tracked
+6495,Atlético Bucaramanga,COL1,Other tracked
+6499,Foundation Coorperation Hana Financial Group Inc. Football Club,RSK1,Other tracked
+65,SpVgg Greuther Fürth,L1,Big-5
+6500,Football Club Seoul,RSK1,Other tracked
+6502,Jeonbuk Hyundai Motors,RSK1,Other tracked
+6504,Daegu FC,RSK1,Other tracked
+6505,Gimcheon Sangmu Football Club,RSK1,Other tracked
+653,Omilos Filathlon Irakliou FC,GR1,Other tracked
+6574,US Sassuolo,IT1,Big-5
+660,FC Shakhtar Donetsk,UKR1,Other tracked
+6600,Sport Club Internacional,BRA1,Other tracked
+6621,FK Cukaricki,SER1,Other tracked
+6622,FK Mladost Lucani,SER1,Other tracked
+6631,Tokyo Football Club,JAP1,Other tracked
+6632,Hitachi Kashiwa Reysol,JAP1,Other tracked
+6643,Real Salt Lake,MLS1,Other tracked
+6646,Fatih Karagümrük,TR1,Other tracked
+667,RC Strasbourg Alsace,FR1,Big-5
+6676,A.G.S Asteras Tripolis,GR1,Other tracked
+669,FK Partizan Belgrade,SER1,Other tracked
+6711,Deportivo Guadalajara,MEX1,Other tracked
+672,JEF United,JAP1,Other tracked
+677,Ipswich Town,GB1,Big-5
+678,Aarhus GF,DK1,Other tracked
+679,Clube Atlético Paranaense,BRA1,Other tracked
+681,Real Sociedad,ES1,Big-5
+683,Olympiakos Syndesmos Filathlon Peiraios,GR1,Other tracked
+68608,CF Os Belenenses,PO1,Other tracked
+687,Molde Fotballklubb,NO1,Other tracked
+6890,Basaksehir FK,TR1,Other tracked
+6894,Kayseri Erciyesspor,TR1,Other tracked
+6912,FC Vizela,PO1,Other tracked
+69261,Club Internacional de Fútbol Miami,MLS1,Other tracked
+6954,Central Coast Mariners,AUS1,Other tracked
+697,FC Slovan Liberec,TS1,Other tracked
+6984,Once Caldas,COL1,Other tracked
+6992,Chornomorets Odesa,UKR1,Other tracked
+6993,FK Mariupol,UKR1,Other tracked
+6994,Metalurg Zaporizhya (-2016),UKR1,Other tracked
+6996,Goverla Uzhgorod (- 2016),UKR1,Other tracked
+7006,Melbourne Victory,AUS1,Other tracked
+7009,Göteborgs Atlet- och Idrottssällskap,SE1,Other tracked
+703,Nottingham Forest,GB1,Big-5
+7055,Tigres UANL,MEX1,Other tracked
+7097,Club Atlético Unión,ARG1,Other tracked
+71084,Western United FC,AUS1,Other tracked
+71085,Macarthur FC,AUS1,Other tracked
+7136,Envigado FC,COL1,Other tracked
+714,RCD Espanyol Barcelona,ES1,Big-5
+715,"Bohemians Praha 1905, a.s.",TS1,Other tracked
+7154,Radomiak Radom,PL1,Other tracked
+7160,Eyüpspor,TR1,Other tracked
+71665,Al-Okhdood Club,SA1,Saudi
+7179,CD Tondela,PO1,Other tracked
+7185,Panthrakikos Komotini,GR1,Other tracked
+71985,Akron Togliatti,RU1,Other tracked
+720,FC Porto,PO1,Other tracked
+723,Almere City FC,NL1,Other tracked
+72309,Austin FC,MLS1,Other tracked
+724,FC Volendam,NL1,Other tracked
+7378,Portimonense SC,PO1,Other tracked
+738,Le Havre AC,FR1,Big-5
+749,FC Empoli,IT1,Big-5
+750,FC Sochaux-Montbéliard,FR1,Big-5
+75231,Dinamo Makhachkala,RU1,Other tracked
+7567,FK Radnicki Nis,SER1,Other tracked
+759,Slask Wroclaw,PL1,Other tracked
+76,Vålerengens Idrettsforening,NO1,Other tracked
+762,Newcastle United,GB1,Big-5
+7633,UNAM Pumas,MEX1,Other tracked
+7732,Al-Ettifaq Football Club,SA1,Saudi
+776,Coritiba Foot Ball Club,BRA1,Other tracked
+7769,CFR Cluj,RO1,Other tracked
+7775,Hatayspor,TR1,Other tracked
+7831,Brisbane Roar,AUS1,Other tracked
+78435,Charlotte Football Club,MLS1,Other tracked
+788,FK Napredak Krusevac,SER1,Other tracked
+79,VfB Stuttgart,L1,Big-5
+7945,IK Sirius,SE1,Other tracked
+798,Excelsior Rotterdam,NL1,Other tracked
+80,VfL Bochum,L1,Big-5
+800,Atalanta BC,IT1,Big-5
+801,Idrottsföreningen Kamraterna Göteborg,SE1,Other tracked
+8023,Al-Ittihad Football Club,SA1,Saudi
+8024,FC Arouca,PO1,Other tracked
+8054,Sydney FC,AUS1,Other tracked
+813,Columbus Crew,MLS1,Other tracked
+814,FK Teplice,TS1,Other tracked
+81401,SC Poltava,UKR1,Other tracked
+8172,Atlético Nacional,COL1,Other tracked
+82,VfL Wolfsburg,L1,Big-5
+820,Gençlerbirliği Spor Kulübü,TR1,Other tracked
+825,Eskisehirspor,TR1,Other tracked
+826,RC Lens,FR1,Big-5
+82686,St. Louis City Soccer Club,MLS1,Other tracked
+82696,Mazatlán FC,MEX1,Other tracked
+828,Urawa Red Diamonds,JAP1,Other tracked
+830,Club Atlético Banfield,ARG1,Other tracked
+833,Denizlispor,TR1,Other tracked
+8344,Albirex Niigata,JAP1,Other tracked
+83678,Metalist Kharkiv,UKR1,Other tracked
+84122,Epicentr Kamyanets-Podilskyi,UKR1,Other tracked
+8445,Wellington Phoenix,AUS1,Other tracked
+8457,Shonan Bellmare,JAP1,Other tracked
+85465,Karpaty Lviv,UKR1,Other tracked
+855,EA Guingamp,FR1,Big-5
+8590,Atlas Guadalajara,MEX1,Other tracked
+86,SV Werder Bremen,L1,Big-5
+862,Chievo Verona,IT1,Big-5
+86209,Livyi Bereg Kyiv,UKR1,Other tracked
+865,FC Midtjylland,DK1,Other tracked
+868,MKE Ankaragücü,TR1,Other tracked
+8718,Sport Club do Recife,BRA1,Other tracked
+873,Crystal Palace,GB1,Big-5
+875,Adelaide United,AUS1,Other tracked
+87883,FC Kudrivka,UKR1,Other tracked
+8793,Red Bull Bragantino,BRA1,Other tracked
+88,Widzew Lodz,PL1,Other tracked
+8816,FC Dallas,MLS1,Other tracked
+8818,FC Botosani,RO1,Other tracked
+8819,FK Javor-Matis Ivanjica,SER1,Other tracked
+8838,Zirka Kropyvnytskyi,UKR1,Other tracked
+89,1.FC Union Berlin,L1,Big-5
+897,Deportivo de La Coruña,ES1,Big-5
+8970,Frosinone Calcio,IT1,Big-5
+9007,Arsenal Kyiv,UKR1,Other tracked
+9010,FCV Dender EH,BE1,Other tracked
+903,Hibernian FC,SC1,Other tracked
+9131,Al-Hazem Sport Club,SA1,Saudi
+91427,Al-Kholood Club,SA1,Saudi
+9168,Houston Dynamo,MLS1,Other tracked
+924,Istanbulspor,TR1,Other tracked
+928,Club Atlético Platense,ARG1,Other tracked
+931,Fulham FC,GB1,Big-5
+932,"Футбольный клуб ""Локомотив"" Москва",RU1,Other tracked
+938,FC Thun,C1,Other tracked
+940,Celta de Vigo,ES1,Big-5
+941,FC Viktoria Plzen,TS1,Other tracked
+943,Yokohama FC,JAP1,Other tracked
+9465,Petrolul Ploiesti,RO1,Other tracked
+952,UTA Arad,RO1,Other tracked
+9597,Avispa Fukuoka,JAP1,Other tracked
+9598,Kawasaki Frontale,JAP1,Other tracked
+9636,Seattle Sounders FC,MLS1,Other tracked
+964,AO FK Zenit Sankt-Peterburg,RU1,Other tracked
+9644,Raków Częstochowa,PL1,Other tracked
+968,KVC Westerlo,BE1,Other tracked
+969,Montpellier HSC,FR1,Big-5
+970,Perth Glory,AUS1,Other tracked
+976,CF União Madeira (-2021),PO1,Other tracked
+978,Club de Regatas Vasco da Gama,BRA1,Other tracked
+979,Moreirense FC,PO1,Other tracked
+9811,Deportivo Pereira,COL1,Other tracked
+982,CD Nacional,PO1,Other tracked
+984,West Bromwich Albion,GB1,Big-5
+9840,Al-Shabab Club,SA1,Saudi
+985,Manchester United,GB1,Big-5
+987,Motherwell FC,SC1,Other tracked
+989,AFC Bournemouth,GB1,Big-5
+993,Córdoba CF,ES1,Big-5
+995,FC Nantes,FR1,Big-5
+9961,Deportivo Cali,COL1,Other tracked
+999,NK Istra 1961,KR1,Other tracked

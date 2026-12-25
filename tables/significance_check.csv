@@ -1,0 +1,8 @@
+event,metric,kind,pct_change,rank_baseline,rank_tracked,rank_balanced,significant
+Ronaldo,log_fees,money,0.5259023051718799,2,2,4,False
+Neymar,gini_spending,money,0.007897029946052264,2,9,6,False
+Ronaldo,top20_buyer_share,money,-0.09497380712891883,2,2,3,False
+Ronaldo,non_big5_buyer_share,money,0.344607842417303,1,1,1,True
+Neymar,clustering_x,topology,0.3685474486621167,1,1,2,True
+Ronaldo,modularity_x,topology,0.045841107599448885,1,2,5,False
+Ronaldo,giant_frac_x,topology,0.030957127354993046,2,2,5,False

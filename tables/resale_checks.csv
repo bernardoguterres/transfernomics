@@ -1,0 +1,2 @@
+saudi_purchases,saudi_in_model,saudi_short,market_short,market_no_value,p_exact,p_with_refits,predict_lo,predict_hi,expected_full_followup,p_full_followup,calibration_max_gap,dep_no_last_n,dep_no_last_obs,dep_no_last_exp,dep_no_last_p
+50,50,0,96,925,0.014132681668932992,0.014808814806189546,5,16,10.411313981553883,0.012303104961755074,0.01779358472507009,107,11,23.879234065121445,2.8837315324185394e-05

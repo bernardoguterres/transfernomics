@@ -1,0 +1,14 @@
+pandas>=2.2
+numpy>=2.0
+scipy>=1.13
+networkx>=3.3
+statsmodels>=0.14
+matplotlib>=3.9
+seaborn>=0.13
+infomap>=2.8
+powerlaw>=1.5
+jupyter
+jupytext
+nbconvert
+scikit-learn
+pytest
