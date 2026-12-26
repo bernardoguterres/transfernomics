@@ -411,8 +411,8 @@ M.update(WrcSauPre=f2(_ws("rho_w50_all", "Ronaldo", "pre")), WrcSauPost=f2(_ws("
          WrcNeyPct=sgn(100 * _ws("rho_w50_all", "Neymar", "pct_change"), 0))
 
 # --- why a sink: resale model with the market as the null (notebook 08) ---------------------
-def pval(p, sims=10_000):
-    return f"p<{1 / sims:g}" if p == 0 else f"p={p:.2f}" if p >= 0.01 else f"p={p:.3f}"
+def pval(p):
+    return "p<0.0001" if p < 1e-4 else f"p={p:.2f}" if p >= 0.01 else f"p={p:.3f}"
 
 
 rm = t("saudi_resale_model").set_index(["basis", "model"])
@@ -451,10 +451,13 @@ _dates = tst.xs(("money", "all", "z_reach"), level=[0, 1, 2])
 _top = _dates[_dates.index.str.startswith("date_") & (_dates["rank"] == 1)].index[0]
 M["TrMonZTopDate"] = "20" + lab(int(_top.split("_")[1]))
 ti = t("temporal_saudi_intermediary").set_index(["season", "direction"])
+_tim = ti.xs("money", level="direction")
 M.update(TiSauMonTwoThree=pct(ti.loc[(2023, "money"), "loss_saudi"], 1),
          TiSauPlaTwoThree=pct(ti.loc[(2023, "player"), "loss_saudi"], 1),
          TiNullMonTwoThree=pct(ti.loc[(2023, "money"), "loss_null_mean"], 0),
          TiNullPlaTwoThree=pct(ti.loc[(2023, "player"), "loss_null_mean"], 0),
+         TiSauMonRange=f"{100 * _tim.loss_saudi.min():.1f}--{pct(_tim.loss_saudi.max(), 1)}",
+         TiNullMonRange=f"{100 * _tim.loss_null_mean.min():.0f}--{pct(_tim.loss_null_mean.max(), 0)}",
          TiSauMax=pct(ti.loss_saudi.max(), 1), TiNullMeanMin=pct(ti.loss_null_mean.min(), 0),
          TiNullMeanMax=pct(ti.loss_null_mean.max(), 0), TiNullLoMin=pct(ti.loss_null_lo.min(), 0))
 
@@ -674,7 +677,8 @@ M.update(UnClustRankZ=ordinal(_us.loc[("clustering_x", "grows with the market", 
          UnFeesRankEur=ordinal(_us.loc[("log_fees", "grows with the market", "Ronaldo"), "rank_baseline"]))
 _uf = t("undisclosed_fees").iloc[0]
 M.update(UdAll=pct(_uf.blank_all), UdWorth=pct(_uf.blank_worth_1m), UdFirst=pct(_uf.blank_first), UdLast=pct(_uf.blank_last),
-         UdWorst=f0(_uf.resales_worst_case), UdPurBlank=_num[int(_uf.purchases_blank)], UdWorstP=f2(_uf.worst_p))
+         UdWorst=f0(_uf.resales_worst_case), UdPurBlank=_num[int(_uf.purchases_blank)], UdWorstP=f2(_uf.worst_p),
+         UdOutBlank=f0(_uf.saudi_out_blank), DepPlayers=f0(_uf.saudi_out_players), DepHidden=f0(_uf.dep_hidden_sales))
 # clustering, all clubs, against the random networks (Figure 4b)
 _tw = _mp.loc["baseline"]
 _twm = lambda c, a, b: pct(_tw.loc[[a, b], c].mean(), 1)
@@ -810,19 +814,19 @@ def _clust_cell(metric, date, equal):
 def _step_cell(run, event, metric):
     r = _hs.loc[(run, event, metric)]
     ranks = "/".join(f"{int(r[f'rank_{n}'])}" for n in ("baseline", "tracked", "balanced"))
-    cell = f"{_pc(r.pct, 0)} {ranks}"
+    cell = f"{_pc(r.pct, 0)}\\enspace {ranks}"
     return f"\\textbf{{{cell}}}" if r.robust else cell
 
 
 rows = [["Dates compared", *[f0(_hs.loc[k].dates.iloc[0]) for k in _runs]],
-        ["Paid transfers in 2017/18", *[f0(_hh.paid_2017[k]) for k in _runs]],
+        ["Paid moves, 2017/18", *[f0(_hh.paid_2017[k]) for k in _runs]],
         ["Two-way trading, Neymar", *[_step_cell(k, "Neymar", "reciprocity_x") for k in _runs]],
         ["Clustering, Neymar", *[_step_cell(k, "Neymar", "clustering_x") for k in _runs]],
-        ["Spent outside the Big-5, Saudi", *[_step_cell(k, "Saudi", "non_big5_buyer_share") for k in _runs]],
+        ["Outside Big-5, Saudi", *[_step_cell(k, "Saudi", "non_big5_buyer_share") for k in _runs]],
         ["Modularity, Saudi", *[_step_cell(k, "Saudi", "modularity_x") for k in _runs]],
-        ["Saudi spending rank, 2023/24", *[f0(_hh.saudi_rank[k]) for k in _runs]],
-        ["Saudi sink index, 2023/24", *[f2(_hh.saudi_sink[k]) for k in _runs]],
-        ["Partners kept, sellers to Saudi clubs", *[sgn(100 * _hh.kept[k], 1) for k in _runs]]]
+        ["Saudi spending rank", *[f0(_hh.saudi_rank[k]) for k in _runs]],
+        ["Saudi sink index", *[f2(_hh.saudi_sink[k]) for k in _runs]],
+        ["Partners kept, Saudi", *[sgn(100 * _hh.kept[k], 1) for k in _runs]]]
 (OUT / "tab_history.tex").write_text("\n".join(" & ".join(r) + " \\\\" for r in rows) + "\n\\bottomrule\n")
 
 # --- checks of the final pass: unfinished loans, leagues-only betweenness, resale model (src/unfinished_loans.py, notebook 08) ---

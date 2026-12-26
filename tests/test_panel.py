@@ -51,3 +51,36 @@ def test_restricted_networks_are_subsets_of_the_full_one():
     P = load_panels()
     for k in ("tracked", "balanced", "balanced_saudi", "no_saudi"):
         assert (P[k].links <= P["baseline"].links).all() and (P[k].clubs <= P["baseline"].clubs).all()
+
+
+# --- the premium is the log of a ratio: its level can be zero or negative (v3.7) ---------------------------------
+def _premium(values):
+    return pd.DataFrame({"median_log_premium": values}, index=range(2014, 2014 + len(values)), dtype=float)
+
+
+def test_premium_change_is_the_change_in_fee_over_value():
+    p = _premium(np.log([0.8, 0.8, 1.0, 1.0]))                       # fee / value rises from 0.8 to 1.0: +25%
+    assert step_pct(p, "median_log_premium", 2016) == pytest.approx(0.25)
+
+
+def test_premium_change_is_finite_when_the_level_before_is_zero():
+    p = _premium([0.0, 0.0, 0.01, 0.01])                             # a 1% change is not an infinite one
+    assert step_pct(p, "median_log_premium", 2016) == pytest.approx(np.expm1(0.01))
+    assert step_pct(_premium([0.0] * 4), "median_log_premium", 2016) == 0
+
+
+def test_premium_change_does_not_depend_on_the_unit_of_value():
+    a, b = _premium([-0.1, 0.0, 0.05, 0.1]), _premium([0.9, 1.0, 1.05, 1.1])   # every ratio multiplied by e
+    assert step_pct(a, "median_log_premium", 2016) == pytest.approx(step_pct(b, "median_log_premium", 2016))
+
+
+def test_rule_rate_and_step_pct_agree_at_every_date():
+    """The rule used on random orders is the rule used on the data, for every metric and without dividing by zero."""
+    import rule_rate as rr
+    P = load_panels()
+    with np.errstate(all="raise"):
+        got = rr.rule(rr.values(P))
+    for i, t in enumerate(rr.DATES):
+        for j, m in enumerate(rr.METRICS):
+            want = abs(step_pct(P["baseline"], m, t)) >= 0.05 and all(step_rank(P[n][m], t)[1] <= 2 for n in rr.NETS)
+            assert got[i, j] == want, (t, m)

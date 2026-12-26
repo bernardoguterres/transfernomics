@@ -1,8 +1,8 @@
 run,event,metric,dates,top,pct,rank_balanced,rank_baseline,rank_tracked,robust
 before,Neymar,log_fees,9,2,0.691456,3,3,3,False
 before,Saudi,log_fees,9,2,0.557896,4,4,4,False
-before,Neymar,median_log_premium,9,2,0.651737,4,7,7,False
-before,Saudi,median_log_premium,9,2,0.184815,8,8,8,False
+before,Neymar,median_log_premium,9,2,0.051892,4,7,7,False
+before,Saudi,median_log_premium,9,2,0.03427,8,8,8,False
 before,Neymar,gini_spending,9,2,0.013851,8,1,5,False
 before,Saudi,gini_spending,9,2,-0.00256,3,8,3,False
 before,Neymar,top20_buyer_share,9,2,-0.045873,6,7,7,False
@@ -27,8 +27,8 @@ before,Neymar,giant_frac_x,9,2,-0.001223,1,9,1,False
 before,Saudi,giant_frac_x,9,2,0.048807,9,1,5,False
 everyone,Neymar,log_fees,9,2,0.322862,5,5,5,False
 everyone,Saudi,log_fees,9,2,0.524771,3,2,2,False
-everyone,Neymar,median_log_premium,9,2,1.0,7,6,6,False
-everyone,Saudi,median_log_premium,9,2,0.29529,3,5,4,False
+everyone,Neymar,median_log_premium,9,2,0.06066,7,6,6,False
+everyone,Saudi,median_log_premium,9,2,0.088662,3,5,4,False
 everyone,Neymar,gini_spending,9,2,0.009002,6,2,9,False
 everyone,Saudi,gini_spending,9,2,-0.002403,4,7,3,False
 everyone,Neymar,top20_buyer_share,9,2,0.041095,7,5,9,False
@@ -53,8 +53,8 @@ everyone,Neymar,giant_frac_x,9,2,-0.018513,9,6,6,False
 everyone,Saudi,giant_frac_x,9,2,0.037762,2,1,1,False
 long,Neymar,log_fees,14,3,0.322862,7,6,5,False
 long,Saudi,log_fees,14,3,0.524771,5,2,2,False
-long,Neymar,median_log_premium,14,3,1.0,13,10,10,False
-long,Saudi,median_log_premium,14,3,0.29529,4,8,7,False
+long,Neymar,median_log_premium,14,3,0.06066,13,10,10,False
+long,Saudi,median_log_premium,14,3,0.088662,4,8,7,False
 long,Neymar,gini_spending,14,3,0.009002,11,2,14,False
 long,Saudi,gini_spending,14,3,-0.002403,13,10,6,False
 long,Neymar,top20_buyer_share,14,3,0.041095,11,7,14,False
@@ -79,8 +79,8 @@ long,Neymar,giant_frac_x,14,3,-0.018513,8,6,7,False
 long,Saudi,giant_frac_x,14,3,0.037762,5,1,2,False
 main,Neymar,log_fees,9,2,0.356194,5,5,5,False
 main,Saudi,log_fees,9,2,0.525902,4,2,2,False
-main,Neymar,median_log_premium,9,2,1.0,8,6,5,False
-main,Saudi,median_log_premium,9,2,0.235142,2,5,4,False
+main,Neymar,median_log_premium,9,2,0.045825,8,6,5,False
+main,Saudi,median_log_premium,9,2,0.057652,2,5,4,False
 main,Neymar,gini_spending,9,2,0.007897,6,2,9,False
 main,Saudi,gini_spending,9,2,-0.002359,3,6,3,False
 main,Neymar,top20_buyer_share,9,2,0.020087,7,9,9,False
@@ -105,8 +105,8 @@ main,Neymar,giant_frac_x,9,2,-0.008665,9,6,7,False
 main,Saudi,giant_frac_x,9,2,0.031191,5,2,2,False
 main_long,Neymar,log_fees,14,3,0.356194,6,6,5,False
 main_long,Saudi,log_fees,14,3,0.525902,5,2,2,False
-main_long,Neymar,median_log_premium,14,3,1.0,11,10,9,False
-main_long,Saudi,median_log_premium,14,3,0.235142,4,9,8,False
+main_long,Neymar,median_log_premium,14,3,0.045825,11,10,9,False
+main_long,Saudi,median_log_premium,14,3,0.057652,4,9,8,False
 main_long,Neymar,gini_spending,14,3,0.007897,9,4,14,False
 main_long,Saudi,gini_spending,14,3,-0.002359,10,8,5,False
 main_long,Neymar,top20_buyer_share,14,3,0.020087,11,13,14,False

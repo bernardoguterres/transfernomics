@@ -18,8 +18,8 @@
 #    Saudi departures of notebook 03): does it carry a fee?
 #
 # Intervals: 1,000 bootstrap replicates resampling the fitting sample and the Saudi cohort, refitting
-# each time. The "market-behaviour" null: 10,000 Saudi cohorts simulated from the predicted
-# probabilities, giving the chance of observing as few resales as were observed.
+# each time. The "market-behaviour" null: each sale is independent with its predicted probability, so the count has an
+# exact (Poisson-binomial) distribution, giving the chance of observing as few resales as were observed.
 
 # %%
 import sys, pathlib, warnings
@@ -45,7 +45,7 @@ df["cross"] = (df.src_lg != df.dst_lg) | ((df.src_lg == "untracked") & (df.dst_l
 df = df.sort_values(["player_id", "date"]).reset_index(drop=True)
 nxt = df.groupby("player_id")[["src", "dst", "date", "fee"]].shift(-1)
 WINDOW = 730
-B, SIMS = 1000, 10_000
+B = 1000
 
 # %% [markdown]
 # ## 1. Purchases resold for a fee within two years
@@ -103,10 +103,17 @@ for b in range(B):
 obs_boot = [saudi.sample(len(saudi), replace=True, random_state=s).resold.sum() for s in range(B)]
 
 
-def null_p(p, obs, sims=SIMS, seed=1):
-    """Share of cohorts simulated at the predicted (market) probabilities with at most `obs` resales."""
-    draws = np.random.default_rng(seed).random((sims, len(p))) < p
-    return float((draws.sum(1) <= obs).mean())
+def count_cdf(p):
+    """P(count <= k) for a sum of independent sales with probabilities p."""
+    pmf = np.array([1.0])
+    for q in p:
+        pmf = np.convolve(pmf, [1 - q, q])
+    return pmf.cumsum()
+
+
+def null_p(p, obs):
+    """Exact chance of at most `obs` sales at the predicted (market) probabilities."""
+    return float(count_cdf(p)[obs])
 
 
 res = pd.DataFrame([{
@@ -185,7 +192,11 @@ left = (nx_s.src == saudi.dst) & ((nx_s.date - saudi.date).dt.days <= WINDOW)
 blank = int((left & nx_s.fee.isna()).sum())
 nx_m = nxt.loc[market.index]
 left_m = (nx_m.src == market.dst) & ((nx_m.date - market.date).dt.days <= WINDOW)
+# How many of the undisclosed Saudi departures would have to be sales before the shortfall stops being clear (p > 0.05)?
+hidden = next(k for k in range(len(sa_dep) - obs_d + 1) if null_p(Pd["full"], obs_d + k) > 0.05)
 und = pd.DataFrame([{
+    "saudi_out_players": sa_out.player_id.nunique(), "dep_blank": int(sa_dep.fee.isna().sum()), "dep_hidden_sales": hidden,
+    "dep_hidden_p": null_p(Pd["full"], obs_d + hidden),
     "blank_all": known.fee.isna().mean(), "blank_worth_1m": worth.fee.isna().mean(),
     "blank_first": known[known.season == 2014].fee.isna().mean(), "blank_last": known[known.season == 2025].fee.isna().mean(),
     "saudi_out": len(sa_out), "saudi_out_blank": int(sa_out.fee.isna().sum()), "saudi_out_free": int((sa_out.fee == 0).sum()),
@@ -206,21 +217,13 @@ und.T.round(3)
 # * **Two intervals.** The bootstrap interval above is for the *expected* number of resales. The number that would be
 #   *observed* also varies by chance: its 95% prediction interval comes from the exact distribution of a sum of
 #   independent sales with the predicted probabilities.
-# * **p-value.** Exact version of the simulated one, and the average over refits on bootstrap samples of the market
+# * **p-value.** The exact one, and the average over refits on bootstrap samples of the market
 #   (cohort fixed), which adds the uncertainty of the fitted probabilities.
 # * **Calibration.** Five-fold cross-validated predictions for the market, by tenth of predicted probability.
 
 # %%
 SECOND_SOURCE_END = pd.Timestamp("2025-10-01")
 FULL = MODELS["full"]
-
-
-def count_cdf(p):
-    """P(count <= k) for a sum of independent sales with probabilities p."""
-    pmf = np.array([1.0])
-    for q in p:
-        pmf = np.convolve(pmf, [1 - q, q])
-    return pmf.cumsum()
 
 
 obs = int(saudi.resold.sum())

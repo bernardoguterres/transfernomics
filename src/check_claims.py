@@ -462,6 +462,17 @@ claim("Undisclosed fees: Saudi leavers split into fee, free and undisclosed; wit
       and _uf.known_obs == _uf.saudi_out_fee and _uf.worst_p > 0.05)
 _cal = t("shock_calibration", index_col=0)
 _r2 = sw_.query("k == 2 and passes")
+claim("4.2 and Appendix C: 163 departures by 162 players, 78 undisclosed; the model leaves out one, and 16 hidden sales would make its shortfall unclear",
+      _uf.saudi_out == 163 and _uf.saudi_out_players == 162 and _uf.saudi_out_blank == 78 and _uf.dep_hidden_sales == 16
+      and _uf.dep_hidden_p > 0.05 and _uf.dep_hidden_sales < _uf.dep_blank
+      and t("saudi_resale_model").set_index(["basis", "model"]).n[("departures", "full")] == _uf.saudi_out - 1)
+_tim = t("temporal_saudi_intermediary").query("direction == 'money'")
+claim("4.2: without the Saudi clubs money's paths between other clubs fall by less than for any matched draw, in all three seasons",
+      len(_tim) == 3 and (_tim.loss_saudi < _tim.loss_null_lo).all() and (_tim.share_null_above == 1).all())
+_hst = t("history_steps").set_index(["run", "event", "metric"]).loc[("before", "Neymar", "reciprocity_x")]
+claim("Abstract, 4.5: two-way trading doubled and passed at Neymar's date in the main dataset alone, and fails with the missing players added",
+      _hst.pct > 1 and _hst.robust and not t("history_steps").set_index(["run", "event", "metric"]).loc[("main", "Neymar", "reciprocity_x")].robust)
+
 claim("4.3: seven metrics move at the two events, one robust at each; an average date has about three moves and one robust change",
       _cal.loc["17/18", "moved_total"] + _cal.loc["23/24", "moved_total"] == 7 and round(_cal.moved_total.mean()) == 3
       and _r2.groupby("date").size().loc[[2017, 2023]].tolist() == [1, 1] and round(len(_r2) / 9) == 1)

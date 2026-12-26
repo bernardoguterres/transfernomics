@@ -43,7 +43,7 @@ flowing through it?
   (fourth if fees within a league are counted), but ranked only 29th of 32 by betweenness, a measure of brokerage. The exact
   rank depends on how the network is drawn: it is 21st when only leagues are nodes (95% interval 14th–29th;
   `tables/betweenness_leagues_only.csv`). Either way it is far below the spending rank. Saudi
-  clubs pay large fees but earn little back. Of 163 players who left, 18 earned a recorded fee.
+  clubs pay large fees but earn little back. Of 163 departures (162 players), 18 earned a recorded fee; 78 fees are undisclosed.
 * Russia is a similar case: its clubs paid 7–10% of all fees in each season from 2010/11 to 2013/14 and ranked second
   in 2012/13, but under 1% by 2015/16 (`tables/history_leagues.csv`).
 * Saudi clubs resell fewer players for a recorded fee than other clubs would resell the same players. Using
@@ -51,7 +51,7 @@ flowing through it?
   position, league tier and season), Saudi clubs resold 4 of 50 players bought in 2023/24 for a fee
   within two years, against 10.2 expected (95% prediction interval 5–16, p = 0.01; `tables/resale_checks.csv`); 18 of the 162 departures that the model covers earned a fee, against 41.0
   expected. If the 4 onward sales with no recorded fee had all been paid for,
-  the first shortfall would no longer be clear (p = 0.27).
+  the first shortfall would no longer be clear (p = 0.27), and 16 hidden sales would do the same for the second.
 * Time-respecting paths: within a season a fee travels further along chains of dated transfers than
   when the dates are shuffled, and a player mostly less far (clubs sell first, then buy). Neither
   event changed how far, and removing the Saudi clubs cuts reachability between other clubs far
