@@ -386,9 +386,10 @@ pre_test.round(3)
 fig, ax = plt.subplots(figsize=(2.55, 2.3))
 ax.axvspan(2016.5, 2019.6, color=style.GRID, alpha=0.55, lw=0, zorder=0)
 ax.text(2016, -0.06, "reference\nseason", ha="center", va="top", fontsize=8, color=style.INK2)
-for b, c, off, lab in [("near", style.SEQ[5], -0.12, "≤ 1 step from PSG/Barça"), ("mid", style.SEQ[3], 0.12, "2 steps away")]:
+for b, c, mk, off, lab in [("near", style.SEQ[5], "o", -0.12, "≤ 1 step from PSG/Barça"),
+                           ("mid", style.SEQ[3], "s", 0.12, "2 steps away")]:
     e = ev[ev.band == b]
-    ax.errorbar(e.season + off, e.coef, yerr=[e.coef - e.lo, e.hi - e.coef], color=c, marker="o", ms=3.5,
+    ax.errorbar(e.season + off, e.coef, yerr=[e.coef - e.lo, e.hi - e.coef], color=c, marker=mk, ms=3.5,
                 capsize=2, lw=0, elinewidth=1.1, label=lab, zorder=3)
     ax.plot(e.season + off, e.coef, color=c, lw=0.9, alpha=0.6, zorder=2)
 ax.axhline(0, color=style.INK2, lw=0.8, zorder=1)

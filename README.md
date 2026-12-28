@@ -11,20 +11,23 @@ flowing through it?
 
 ## Key findings
 
-* We find no firm evidence that either event rewired the network's structure, and only the Saudi surge moved
-  spending outside the Big-5 leagues. Of 13 measures, one change per event is *robust* (at least 5%, and among
+* We find no firm evidence that either event rewired the network's structure. The share of spending outside the Big-5
+  leagues rose at the Saudi date, but the surge coincides with the PIF takeover and the post-COVID recovery, so we do not
+  attribute the rise to any one cause. Of 13 measures, one change per event is *robust* (at least 5%, and among
   the two largest of nine candidate dates on all clubs, on tracked clubs and on a fixed panel, called `balanced` in the code): the share spent
   outside the Big-5 at the Saudi date (26% to 35%, about three quarters of the rise paid by Saudi clubs) and clustering at Neymar's date
   (1.9% to 2.6%). The first holds with every window and in four of five versions of the data
-  (`tables/history_steps.csv`). The second fails with other windows, did not last, and was not stronger among the
-  clubs that Neymar's fee reached. Twelve seasons limit statistical power: none of the 26 event tests survives correction for multiple tests.
+  (`tables/history_steps.csv`). The second fails with other windows and did not last, and we detect no clear additional rise
+  among the clubs that Neymar's fee reached. Twelve seasons limit statistical power: none of the 26 event tests survives correction for multiple tests.
 * Missing records can create a result. The main dataset has no transfers for more than half of its players. On it
-  alone, two-way trading doubled at Neymar's date and passed every check; with the missing players added it fails.
-* Clubs that the money reached went back to earlier partners as often as similar clubs did, after both events. Clubs that
+  alone, two-way trading beyond chance rose by 109% at Neymar's date and passed the three robustness checks; with the
+  missing players added it rises by 19% and fails.
+* We detect no clear difference between the clubs that the money reached and similar clubs in the share of repeat
+  partners (those they already had), after either event. Clubs that
   trade with each other are not independent, so each difference is also ranked among placebos; the interval at Neymar's
   date is probably too narrow (`tables/exposed_interval_check.csv`).
-* Between the events, structure also changed at 2022/23, the season Ronaldo moved: clubs with similar numbers of partners
-  traded more with each other. It is as large without the Saudi clubs and comes mostly from links that involve Big-5
+* Between the events, structure may have changed in 2022/23, the season Ronaldo moved: clubs with similar numbers of
+  partners traded more with each other, though not robustly with equal numbers of links. The change is as large without the Saudi clubs and comes mostly from links that involve Big-5
   clubs (`tables/break_by_league.csv`). Paths also became shorter, but no more than in random networks with the same
   degrees, so that reflects more links after COVID.
 * What passes depends on the measure. Transitivity, a second measure of clustering, passes at the Saudi date (with or
@@ -33,7 +36,7 @@ flowing through it?
 * A positive control shows what the design can see. Shocks planted in the real networks are noticed once a few per
   cent of links move towards a denser elite, triangles, tighter communities or two-way trading. A Saudi hub shows in
   the league's betweenness rank before it shows in the network metrics.
-* Neymar's fee was mostly recycled within the Big-5 leagues (65%, the same share as of all fees); the Saudi surge shifted spending to buyers outside it.
+* Neymar's fee was mostly recycled within the Big-5 leagues (65%, the same share as of all fees); at the Saudi date a larger share of all spending came from buyers outside them.
 * Neymar's €222m reached far, but within the range of other large fees. A time-respecting cascade
   model traces it to 231 clubs, the 87th percentile of fully observed large sales after adjusting
   for fee size and season. We detect no faster price rise near PSG and Barcelona, also
@@ -53,8 +56,8 @@ flowing through it?
   expected. If the 4 onward sales with no recorded fee had all been paid for,
   the first shortfall would no longer be clear (p = 0.27), and 16 hidden sales would do the same for the second.
 * Time-respecting paths: within a season a fee travels further along chains of dated transfers than
-  when the dates are shuffled, and a player mostly less far (clubs sell first, then buy). Neither
-  event changed how far, and removing the Saudi clubs cuts reachability between other clubs far
+  when the dates are shuffled, and a player mostly less far (clubs sell first, then buy). We
+  detect no robust change in this reachability at either event, and removing the Saudi clubs cuts reachability between other clubs far
   less than removing clubs with similar total fees, so Saudi Arabia is a sink in the temporal
   network too.
 * Other blockbusters: ranked by Wikipedia page views in eight languages, the most talked-about
@@ -65,9 +68,9 @@ flowing through it?
   main group in 2023/24, against 67% for a random fifth. Compared with rewired networks
   with the same degrees, the change in robustness ranks 7th of nine dates at Neymar's date and 4th at the Saudi date.
 * Saudi clubs became a major source of income for some European sellers, yet removing them changes
-  the network's connectivity no more than removing random clubs with similar total fees. The rise in
+  the share of clubs in the largest connected group (the giant component) no more than removing random clubs with similar total fees. The rise in
   modularity after 2022 persists without them, but it is not robust: it is much weaker among
-  clubs active in at least 10 of 12 seasons, so most of it reflects the changing set of clubs.
+  clubs active in at least 10 of 12 seasons, so the changing set of clubs may explain it.
 * Owners and agents (exploratory): the Saudi state clubs paid about 2.5 times what other Saudi buyers
   paid for comparable players, while Manchester City, PSG and Newcastle paid no more than their
   leagues. No agency dominates the largest moves.
@@ -80,7 +83,7 @@ shows the fees paid by Saudi clubs, and the Saudi node's area shows its total sp
 
 ![What changed at the two events](figures/fig_main_comparison.png)
 
-*(a) The change in each measure at the two events against the seven other possible dates; black rings mark
+*(a) The change in each measure at the two events against the seven other possible dates; black outlines mark
 robust changes. (b) Clustering, how often two partners of a club also trade with each other, against random networks. (c) Share of fees paid by clubs outside the
 Big-5, with and without Saudi clubs.*
 

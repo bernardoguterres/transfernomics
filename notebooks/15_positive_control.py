@@ -288,6 +288,7 @@ def main_figure():
               "assortativity_x": "Assortativity", "rich_club20_x": "Rich club", "modularity_x": "Modularity",
               "avg_path_x": "Path length", "giant_frac_x": "Giant component"}
     COL = {2017: style.BLUE, 2023: style.ORANGE}
+    MARK = {2017: ("o", 1.0), 2023: ("D", 0.62)}  # shape, area factor: the events stay distinct in greyscale
     fig = plt.figure(figsize=(style.TEXT_WIDTH, 3.9))
     gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 1], hspace=0.62, wspace=0.28)
     a = fig.add_subplot(gs[:, 0])
@@ -298,7 +299,7 @@ def main_figure():
         a.scatter([d[t] for t in DATES if t not in COL], [y] * (len(DATES) - 2), s=17, color="#bdbcb6", zorder=2)
         for t, c in COL.items():
             r = (m, t) in robust
-            a.scatter(d[t], y, s=62 if r else 40, color=c, edgecolor=style.INK if r else "white", lw=1.7 if r else 0.6,
+            a.scatter(d[t], y, s=(62 if r else 40) * MARK[t][1], marker=MARK[t][0], color=c, edgecolor=style.INK if r else "white", lw=1.7 if r else 0.6,
                       zorder=4 if r else 3)
     a.axhline(5.9, color=style.INK, lw=0.8)
     a.set_yticks(ypos); a.set_yticklabels(labels.values(), fontsize=10.5); a.invert_yaxis(); a.set_xlim(-0.1, None)
@@ -327,8 +328,8 @@ def main_figure():
         x.axvspan(t - 0.5, t + 1.5, color=COL[t], alpha=0.17, lw=0)
         x.set_xticks([2014, 2017, 2020, 2023]); x.set_xticklabels(["14/15", "17/18", "20/21", "23/24"], fontsize=10)
         x.tick_params(axis="y", labelsize=10); x.set_title(title, fontsize=11, loc="left"); x.set_xlim(2013.6, 2025.4)
-    dot = lambda c, e="white", w=0.6: plt.Line2D([], [], ls="", marker="o", ms=7.5, color=c, mec=e, mew=w)
-    fig.legend([dot(style.BLUE), dot(style.ORANGE), dot("#bdbcb6"), dot("white", style.INK, 1.7)],
+    dot = lambda c, e="white", w=0.6, mk="o", ms=7.5: plt.Line2D([], [], ls="", marker=mk, ms=ms, color=c, mec=e, mew=w)
+    fig.legend([dot(style.BLUE), dot(style.ORANGE, mk="D", ms=6), dot("#bdbcb6"), dot("white", style.INK, 1.7)],
                ["Neymar", "Saudi surge", "Seven other dates", "Robust"], ncol=4, loc="lower center",
                bbox_to_anchor=(0.47, -0.14), fontsize=10.5, handletextpad=0.1, columnspacing=1.4)
     return fig

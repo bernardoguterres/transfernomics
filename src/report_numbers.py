@@ -826,7 +826,7 @@ rows = [["Dates compared", *[f0(_hs.loc[k].dates.iloc[0]) for k in _runs]],
         ["Modularity, Saudi", *[_step_cell(k, "Saudi", "modularity_x") for k in _runs]],
         ["Saudi spending rank", *[f0(_hh.saudi_rank[k]) for k in _runs]],
         ["Saudi sink index", *[f2(_hh.saudi_sink[k]) for k in _runs]],
-        ["Partners kept, Saudi", *[sgn(100 * _hh.kept[k], 1) for k in _runs]]]
+        ["Repeat partners, Saudi", *[sgn(100 * _hh.kept[k], 1) for k in _runs]]]
 (OUT / "tab_history.tex").write_text("\n".join(" & ".join(r) + " \\\\" for r in rows) + "\n\\bottomrule\n")
 
 # --- checks of the final pass: unfinished loans, leagues-only betweenness, resale model (src/unfinished_loans.py, notebook 08) ---

@@ -193,10 +193,10 @@ base = ts[(ts.net == "baseline")]
 fig, axes = plt.subplots(1, 2, figsize=(0.85 * style.TEXT_WIDTH, 2.45), gridspec_kw={"width_ratios": [1.3, 1]})
 ax = axes[0]
 ax.axhline(0, color=style.INK2, lw=0.8)
-for d, col in [("money", style.BLUE), ("player", style.AQUA)]:
+for d, col, mk in [("money", style.BLUE, "o"), ("player", style.AQUA, "s")]:
     a = base[(base.direction == d) & (base.variant == "all")].set_index("season")
     w = base[(base.direction == d) & (base.variant == "nonsa_without")].set_index("season")
-    ax.plot(a.index, a.z_reach, color=col, marker="o", ms=3.5)
+    ax.plot(a.index, a.z_reach, color=col, marker=mk, ms=3.5)
     ax.plot(w.index, w.z_reach, color=col, ls=(0, (2.5, 1.5)), lw=1.3, alpha=0.9)
 style.event_lines(ax, labels=False)
 ax.set_xticks([2014, 2017, 2020, 2023])
@@ -205,25 +205,25 @@ ax.set_xlim(2013.6, 2025.4)
 ax.set_ylabel("Reachability $z$ vs\ntime-shuffled dates")
 ax.set_title("(a) Reachability by season", loc="left")
 ax.legend(handles=[Line2D([], [], color=style.BLUE, marker="o", ms=3.5, label="Money"),
-                   Line2D([], [], color=style.AQUA, marker="o", ms=3.5, label="Player"),
+                   Line2D([], [], color=style.AQUA, marker="s", ms=3.5, label="Player"),
                    Line2D([], [], color=style.GREY, ls=(0, (2.5, 1.5)), lw=1.3, label="Saudi removed")],
           loc="upper left", fontsize=8.5, ncol=1, labelspacing=0.25, handlelength=1.8, borderaxespad=0.2)
 ax.set_ylim(min(-4.2, base.z_reach.min() - 0.5), max(13.5, base.z_reach.max() + 4.5))  # room for the legend
 ax = axes[1]
 x = np.arange(3)
-for k, (d, col) in enumerate([("money", style.BLUE), ("player", style.AQUA)]):
+for k, (d, col, mk) in enumerate([("money", style.BLUE, "o"), ("player", style.AQUA, "s")]):
     r = inter[inter.direction == d].set_index("season")
     off = (k - 0.5) * 0.34
     ax.bar(x + off, 100 * (r.loss_null_hi - r.loss_null_lo), bottom=100 * r.loss_null_lo, width=0.26,
            color=style.GRID, edgecolor=style.GREY, lw=0.6, zorder=1)
-    ax.scatter(x + off, 100 * r.loss_saudi, color=col, zorder=3, s=24)
+    ax.scatter(x + off, 100 * r.loss_saudi, color=col, marker=mk, zorder=3, s=24)
 ax.set_xticks(x)
 ax.set_xticklabels(["23/24", "24/25", "25/26"])
 ax.set_ylabel("Reach between other\nclubs lost (%)")
 ax.set_ylim(-1, 38)
 ax.set_title("(b) Removing Saudi clubs", loc="left")
 ax.legend(handles=[Line2D([], [], color=style.BLUE, marker="o", ls="", ms=5, label="Saudi, money"),
-                   Line2D([], [], color=style.AQUA, marker="o", ls="", ms=5, label="Saudi, player"),
+                   Line2D([], [], color=style.AQUA, marker="s", ls="", ms=5, label="Saudi, player"),
                    Patch(facecolor=style.GRID, edgecolor=style.GREY, lw=0.6, label="Fee-matched clubs")],
           loc="upper right", fontsize=8.5, ncol=1, handletextpad=0.3, borderaxespad=0.2)
 fig.tight_layout(w_pad=1.5)
