@@ -1,5 +1,5 @@
 event,metric,kind,pct_change,rank_baseline,rank_tracked,rank_balanced,significant
-Ronaldo,log_fees,money,0.5259023051718799,2,2,4,False
+Ronaldo,log_fees,money,0.5515785935837069,2,2,4,False
 Neymar,gini_spending,money,0.007897029946052264,2,9,6,False
 Ronaldo,top20_buyer_share,money,-0.09497380712891883,2,2,3,False
 Ronaldo,non_big5_buyer_share,money,0.344607842417303,1,1,1,True

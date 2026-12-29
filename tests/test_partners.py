@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
-from partners import mixing_shift, mixing_shift_equal, repeated_links  # noqa: E402
+from partners import link_turnover, mixing_shift, mixing_shift_equal, repeated_links  # noqa: E402
 
 T = lambda e: pd.DataFrame(e, columns=["src", "dst"])
 
@@ -16,6 +16,13 @@ def test_repeated_links_counts_distinct_directed_links():
     before, after = T([(1, 2), (1, 2), (2, 3), (4, 5)]), T([(1, 2), (3, 2), (4, 5), (4, 5), (6, 7)])
     r = repeated_links(before, after, n_null=5)
     assert r["links_after"] == 4 and r["repeated"] == pytest.approx(2 / 4)   # (3, 2) is not (2, 3)
+
+
+def test_repeated_and_surviving_links_have_different_denominators():
+    before, after = T([(1, 2), (2, 3)]), T([(1, 2), (3, 2), (4, 5), (6, 7), (7, 8)])    # the market grew
+    r = link_turnover(before, after)
+    assert (r["repeated"], r["survival"], r["dissolved"]) == (1 / 5, 1 / 2, 1 / 2)
+    assert r["jaccard"] == pytest.approx(1 / 6)
 
 
 def test_mixing_shift_is_the_share_of_links_that_change_league_pair():

@@ -586,6 +586,10 @@ M.update(AgMoves=f0(_ag.moves), AgNamed=f0(_ag.named), AgFa=f0(_ag.fa), AgFamily
 _pt = t("partners").query("layer == 'paid'").set_index(["network", "date"])
 _ptb = _pt.loc["baseline"]
 M.update(PartNey=pct(_ptb.loc[2017, "repeated"], 1), PartSau=pct(_ptb.loc[2023, "repeated"], 1),
+         SurvNey=pct(_ptb.loc[2017, "survival"], 1), SurvSau=pct(_ptb.loc[2023, "survival"], 1),
+         SurvMin=pct(_ptb.survival.min(), 1), SurvMax=pct(_ptb.survival.max(), 1),
+         JacNey=pct(_ptb.loc[2017, "jaccard"], 1), JacSau=pct(_ptb.loc[2023, "jaccard"], 1),
+         JacMin=pct(_ptb.jaccard.min(), 1), JacMax=pct(_ptb.jaccard.max(), 1),
          PartMin=pct(_ptb.repeated.min(), 1), PartMax=pct(_ptb.repeated.max(), 1),
          PartRatio=_num[round((_ptb.repeated / _ptb.repeated_null).loc[[2017, 2023]].mean())],
          MixSauAll=ordinal(_ptb.loc[2023, "rank_mixing"]), MixSauTr=ordinal(_pt.loc[("tracked", 2023), "rank_mixing"]), MixSauBal=ordinal(_pt.loc[("balanced", 2023), "rank_mixing"]),
@@ -656,6 +660,18 @@ M.update(NbNoSaMin=sgn(min(_nb), 1), NbNoSaMax=sgn(max(_nb), 1), ClNoSaRank=ordi
 pcs = t("positive_control_smallest").set_index(["event", "shock"])
 pch = t("positive_control_hub").set_index(["f", "season"])
 pcl = t("positive_control_limit")
+_pcd = t("positive_control")
+_hubs = _pcd[_pcd["shock"] == "hub"]
+_det = _pcd[_pcd.target].set_index(["event", "shock", "f"])         # detections of the targeted measure
+_sau = _det.loc[[("Ronaldo", k, f) for k, f in pcs.loc["Ronaldo"].f_flagged.items()]]
+_weak = _sau.loc[_sau.detected.idxmin()]                              # the shakiest of the four Saudi thresholds
+_hub_hits = round(pch.loc[(pch.index.get_level_values("f").max(), 2023), "new_metric_flagged"] * _hubs.draws.max())
+from scipy.stats import beta as _beta
+_low = _det.loc[[(e, k, f) for (e, k), f in pcs.f_flagged.items() if f > 0]].pipe(lambda d: d.loc[d.detected.idxmin()])
+M.update(PcLowHits=f0(_low.detected), PcLowLo=pct(_low.rate_lo).replace("\\%", ""), PcLowHi=pct(_low.rate_hi))
+M.update(PcSauHits=f0(_weak.detected), PcHubHits=f0(_hub_hits),
+         PcHubLo=pct(_beta.ppf(0.025, _hub_hits, _hubs.draws.max() - _hub_hits + 1)).replace("\\%", ""),
+         PcHubHi=pct(_beta.ppf(0.975, _hub_hits + 1, _hubs.draws.max() - _hub_hits)))
 _pf = lambda ev, k: f"{100 * pcs.loc[(ev, k), 'f_flagged']:g}\\%"
 M.update(PcRecipSau=_pf("Ronaldo", "reciprocity"), PcEliteNey=_pf("Neymar", "rich_club20"), PcEliteSau=_pf("Ronaldo", "rich_club20"),
          PcTriNey=_pf("Neymar", "clustering"), PcTriSau=_pf("Ronaldo", "clustering"), PcBlocSau=_pf("Ronaldo", "modularity"),
@@ -664,8 +680,8 @@ M.update(PcRecipSau=_pf("Ronaldo", "reciprocity"), PcEliteNey=_pf("Neymar", "ric
          PcSauLinkPct=pct(pch.saudi_links_2023.iloc[0] / pch.links_2023.iloc[0], 1),
          PcHubRank=ordinal(pch.loc[(2, 2023), "betweenness_rank"]), PcHubRankFour=ordinal(pch.loc[(2, 2024), "betweenness_rank"]), PcHubRankFive=ordinal(pch.loc[(2, 2025), "betweenness_rank"]), PcHubObs=ordinal(pch.loc[(0, 2023), "betweenness_rank"]),
          PcHubMax=_num[int(pch.index.get_level_values("f").max())], PcHubMaxFlag=pct(pch.loc[(pch.index.get_level_values("f").max(), 2023), "new_metric_flagged"]),
-         PcFloor=f"1/{round(1 / pcl.p_floor.iloc[0])}", PcOrders=f"{round(1 / pcl.p_floor.iloc[0])}", PcHubSeeds="8",
-         PcSeeds=f0(re.search(r"N_SEEDS, N_PERM = (\d+)", (ROOT / "notebooks" / "15_positive_control.py").read_text())[1]),
+         PcFloor=f"1/{round(1 / pcl.p_floor.iloc[0])}", PcOrders=f"{round(1 / pcl.p_floor.iloc[0])}", PcHubSeeds=f0(_hubs.draws.max()),
+         PcSeeds=f0(re.search(r"N_SEEDS = (\d+)", (ROOT / "notebooks" / "15_positive_control.py").read_text())[1]),
          PanelNull="1{,}000",
          PanelNullMv=re.search(r"N_NULL_MOVEMENT = \d+, (\d+)", (ROOT / "src" / "panel.py").read_text())[1])
 # the unit and the cut-offs of the robustness rule (notebooks 04 and 05), and undisclosed fees (notebook 08)
@@ -698,7 +714,7 @@ for _k, _l in (("reciprocity", "Two-way trading"), ("clustering", "Closed triang
     _c = [_l]
     for _e in ("Neymar", "Ronaldo"):
         r = pcs.loc[(_e, _k)]
-        _c += ["never" if pd.isna(r.f_flagged) else ("already robust" if r.f_flagged == 0 else f"{100 * r.f_flagged:g}\\% ({r.links_flagged:.0f} links)"),
+        _c += ["never" if pd.isna(r.f_flagged) else ("already robust" if r.f_flagged == 0 else f"{100 * r.f_flagged:g}\\% ({_det.loc[(_e, _k, r.f_flagged)].detected}/{_det.loc[(_e, _k, r.f_flagged)].draws})"),
                f"{100 * r.largest_feasible_f:g}\\%"]
     _plant.append(" & ".join(_c) + " \\\\")
 (OUT / "tab_planted.tex").write_text("\n".join(_plant) + "\n\\bottomrule\n")
@@ -717,6 +733,7 @@ M["NeyFee"] = f0(_fc[_fc["item"].str.startswith("Neymar, Barcelona")].dataset_eu
 # --- write macros --------------------------------------------------------------------------
 OUT.mkdir(exist_ok=True)
 # --- Calibrated permutation test (notebook 14) -------------------------------------------------------
+from steptest import weights
 cs = t("calibrated_steps")
 cj = t("calibrated_joint").set_index("date")
 _rob = sg[sg.significant]
@@ -726,7 +743,8 @@ M.update(CalNTests=f0(len(cs)), CalMinQ=f2(cs.q.min()), CalNSigQ=_num[int((cs.q 
          CalRobPMin=f2(_rob.p.min()), CalRobPMax=f2(_rob.p.max()),
          CalMinP=f2(cs.p.min()), CalJointMin=f2(_jev.min().min()), CalJointMax=f2(_jev.max().max()),
          CalTopDateP=f2(cj.loc[2000 + int(top[:2]), "topology"]),
-         CalNPerm=f"{20000:,}".replace(",", "{,}"))
+         CalMaxQ=f2(cs.q.max()), CalAssignA=f0(len(weights(12, "changes"))), CalAssignB=f0(len(weights(12, "levels"))))
+assert (cs.holm == 1).all()      # the report gives one number for all of them
 M["NMetrics"] = f0(sw.reset_index().metric.nunique())  # metrics in the window-width check (notebook 11)
 M.update(CalJointNeyTopo=f2(cj.loc[2017, "topology"]), CalJointSauTopo=f2(cj.loc[2023, "topology"]),
          CalJointNeyMoney=f2(cj.loc[2017, "money"]), CalJointSauMoney=f2(cj.loc[2023, "money"]))
@@ -789,9 +807,34 @@ _runs = ["before", "main", "everyone", "main_long", "long"]
 _eq = t("equal_links").set_index(["metric", "date"])
 _eqs = t("equal_links_seasons").groupby("network").links.first()
 _rr = t("rule_rate").set_index("null").drop("observed").any_at_a_date
-M.update(RuleRand=f"{100 * _rr.min():.0f}--{pct(_rr.max())}", EqLinks=f0(_eqs["baseline"]), EqLinksTracked=f0(_eqs["tracked"]), EqLinksFixed=f0(_eqs["balanced"]),
+M.update(RuleOrders=f"{int(re.search(r'N_PERM = (\d+)', (ROOT / 'src' / 'rule_rate.py').read_text())[1]):,}",
+         RuleRand=f"{100 * _rr.min():.0f}--{pct(_rr.max())}", EqLinks=f0(_eqs["baseline"]), EqLinksTracked=f0(_eqs["tracked"]), EqLinksFixed=f0(_eqs["balanced"]),
          EqDraws=re.search(r"N_DRAWS, N_NULL = (\d+)", (ROOT / "src" / "equal_links.py").read_text())[1])
 M.update(EqAsTracked=ordinal(_eq.loc[("assortativity_x", 2022), "rank_tracked"]), EqAsFixed=ordinal(_eq.loc[("assortativity_x", 2022), "rank_balanced"]))
+# The undirected null, clustering by degree class (src/undirected_null.py), whether communities persist (src/communities.py),
+# where the search for the assortativity bounds starts, and undisclosed fees filled in (src/missing_fees.py).
+_un = t("undirected_null").query("layer == 'paid' and network == 'baseline'")
+_ug = 100 * (_un.links_directed_null / _un.partner_links - 1)
+_us3 = t("undirected_null_steps").query("layer == 'paid' and date in (2017, 2023)").pivot(index=["metric", "date"], columns="null", values="pct")
+_cd = 100 * t("clustering_by_degree").set_index(["date", "metric"])
+_cp = t("community_persistence").set_index("date")
+_ab = t("assort_bounds_check").query("layer == 'paid'")
+_ab_move = np.r_[_ab.position_best - _ab.position, _ab.position_rand_best - _ab.position_rand]
+_mf = t("missing_fees").set_index(["scenario", "metric", "date"])
+_ms = t("missing_fees_saudi").set_index(["scenario", "season"])
+_fs = t("missing_fees_shares").set_index("players").loc["all"]
+_nb3 = lambda s: _mf.loc[(s, "non_big5_buyer_share", 2023)]
+M.update(UnLinksMin=f1(_ug.min()), UnLinksMax=f1(_ug.max()) + "\\%", UnGap=f1(100 * (_us3.directed - _us3.undirected).abs().max()),
+         CdLow=f0(_cd.loc[(2017, "clustering"), "low"]), CdTotal=f0(_cd.loc[(2017, "clustering"), "total"]),
+         CdHubNey=f0(-_cd.loc[(2017, "transitivity"), "high"]), CdHubSau=f1(_cd.loc[(2023, "transitivity"), "high"]),
+         CdTransSau=f1(_cd.loc[(2023, "transitivity"), "total"]),
+         CmPre=pct(_cp.saudi_before[2023]), CmPost=pct(_cp.saudi_after[2023]), CmCompany=pct(_cp.company[2023]),
+         CmAri=f2(_cp.ari[2023]), CmAriMin=f2(_cp.ari.min()), CmAriMax=f2(_cp.ari.max()), CmAriSeeds=f2(_cp.ari_seeds[2023]),
+         AbStarts=_num[int(_ab.starts.max())], AbMove=f"{np.ceil(1000 * np.abs(_ab_move).max()) / 1000:g}",
+         MfSame=_pc(_nb3("same odds").pct, 0), MfAll=_pc(_nb3("all paid").pct, 0),
+         MfAllMed=_pc(_nb3("all paid, median").pct, 0), FeePaid=pct(_fs.paid), FeeFree=pct(_fs.free), FeeUnknown=pct(_fs.unknown),
+         MfSinkMin=f2(min(_ms.loc[(s, 2023), "sink"] for s in ("same odds", "all paid", "all paid, median"))),
+         MfDraws=re.search(r"N_DRAWS, N_NEAR = (\d+)", (ROOT / "src" / "missing_fees.py").read_text())[1])
 _P3 = [load_panels()[n] for n in ("baseline", "tracked", "balanced")]
 
 
@@ -912,6 +955,13 @@ for layer, title in [("paid", "Paid layer (transfers with a fee)"), ("movement",
             cells[0] += f" \\scriptsize({EVENT_ROW[int(r.season)]})"
         rows.append(" & ".join(cells) + " \\\\")
 (OUT / "tab_basic.tex").write_text("\n".join(rows).replace(",", "{,}") + "\n\\bottomrule\n")
+# All 26 event tests: size, p and Benjamini-Hochberg value (Holm's are all 1)
+_all = t("calibrated_steps").merge(t("shock_step_tests")[["event", "metric", "pct_change"]], on=["event", "metric"]).set_index(["event", "metric"])
+_names = {**SIG_LABEL, "median_log_premium": "Median premium", "big5_seller_share": "Share received by the Big-5",
+          "reciprocity_x": "Two-way trading", "assortativity_x": "Assortativity", "rich_club20_x": "Rich club", "avg_path_x": "Path length"}
+_cell = lambda e, m: f"{100 * _all["pct_change"][(e, m)]:+.1f}\\%".replace("-", "\\textminus{}") + f" & {_all.p[(e, m)]:.2f} & {_all.q[(e, m)]:.2f}"
+(OUT / "tab_tests.tex").write_text("\n".join(f"{_names[m]} & {_cell('Neymar', m)} & {_cell('Ronaldo', m)} \\\\"
+                                             for m in _all.loc["Neymar"].index) + "\n\\bottomrule\n")
 SIG_ORDER = {"Neymar": 0, "Ronaldo": 1}
 rows = []
 for _, r in sg.sort_values(["event", "kind", "pct_change"], key=lambda c: c.map(SIG_ORDER) if c.name == "event" else c).iterrows():

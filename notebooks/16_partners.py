@@ -6,7 +6,8 @@
 #
 # 1. **Repeated links.** Share of the links (seller → buyer) after a date that already existed before it, against
 #    the share expected if the later network were rewired with the same degrees. A shock that rewires the market
-#    lowers this share.
+#    lowers this share. Its denominator is the later links, so it does not say how many earlier links lasted: survival
+#    (denominator: the earlier links; the rest dissolved) and the Jaccard overlap (either window) are given as well.
 # 2. **League mixing.** Every link belongs to a pair (selling league → buying league; untracked clubs are one
 #    group). The shift at a date is the total variation distance between the shares of these pairs before and after
 #    it: the share of links that would have to change league pair. Two samples of links differ by chance, so we
@@ -49,11 +50,16 @@ res = pd.DataFrame(rows)
 g = res.groupby(["layer", "network"])
 res["rank_mixing"] = g.mix_equal.rank(ascending=False, method="min").astype(int)
 res["rank_new_links"] = g.repeated.rank(method="min").astype(int)      # 1 = the fewest repeated links
+res["rank_survival"] = g.survival.rank(method="min").astype(int)       # 1 = the fewest earlier links that lasted
+res["rank_jaccard"] = g.jaccard.rank(method="min").astype(int)
 res.to_csv(style.TAB / "partners.csv", index=False)
 res[res.date.isin([2017, 2023])].round(3)
 
 # %%
 res.pivot_table(index=["layer", "network"], columns="date", values="repeated").round(3)
+
+# %%
+res.pivot_table(index=["layer", "network"], columns="date", values=["survival", "jaccard"]).round(3)
 
 # %%
 res.pivot_table(index=["layer", "network"], columns="date", values="mix_equal").round(4)

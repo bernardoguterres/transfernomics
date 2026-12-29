@@ -33,13 +33,14 @@ sys.path.insert(0, str(pathlib.Path.cwd().parent / "src"))
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd, networkx as nx, matplotlib.pyplot as plt
 from joblib import Parallel, delayed
+from scipy.stats import beta
 from IPython.display import Image
 import style; style.apply()
 from networks import balanced_panel, load_clean, season_graphs, SEASONS
 from metrics import undirected_simple
 from panel import load_panels
 from planted import Z_METRICS, planted_cell, raw_metrics, restrict
-from steptest import bh, calibrated, exact_p_changes, smallest_p, step
+from steptest import bh, calibrated, smallest_p, step
 
 df, clubs = load_clean()
 league = clubs.set_index("club_id").league.to_dict()
@@ -53,7 +54,7 @@ TOPO = [f"{m}_x" for m in Z_METRICS]
 SHARES = [0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.10]   # share of the season's links that is rewired
 HUB = [0.5, 1, 2, 4, 8]                                 # new Saudi sales links per Saudi purchase link
 REWIRING = ["reciprocity", "clustering", "modularity", "rich_club20"]
-N_SEEDS, N_PERM = 30, 2000
+N_SEEDS = 30
 N_HUB = 8   # the hub needs fresh nulls, so fewer networks with 12 null draws each
 N_JOBS = int(os.environ.get("N_JOBS", 6))  # every cell is seeded, so the results do not depend on it
 
@@ -125,9 +126,9 @@ pooled = {key: {m: np.mean(v) for m, v in d.items()} for key, d in pooled.items(
 # %%
 money_p = pd.read_csv(style.TAB / "calibrated_steps.csv").query("kind == 'money'").p.to_numpy()
 
-def judge(P, R, t, n_perm=N_PERM):
+def judge(P, R, t):
     rk = {n: ranks(P[n])[t] for n in NETS}
-    _, _, p, _ = calibrated(P["all"], DATES, n_perm=n_perm)
+    _, _, p, _ = calibrated(P["all"], DATES)
     q = pd.Series(bh(np.r_[p.loc[t], p.loc[[e for e in EVENTS.values() if e != t][0]], money_p])[:len(TOPO)], TOPO)
     rows = []
     for m in TOPO:
@@ -151,7 +152,7 @@ def planted_panels(k, f, seed, t):
 
 out = []
 for ev, t in EVENTS.items():
-    j = judge(PANEL, RAW, t, 20000)
+    j = judge(PANEL, RAW, t)
     for k in REWIRING + (["hub"] if ev == "Ronaldo" else []):
         out.append(j.assign(event=ev, shock=k, f=0.0, seed=0, links=0, feasible=True))
         for f in (HUB if k == "hub" else SHARES):
@@ -166,6 +167,13 @@ res = (out.groupby(["event", "shock", "f", "metric"], sort=False)
                flagged=("flagged", "mean"), p_median=("p", "median"), q_median=("q", "median"), q_min=("q", "min"))
           .reset_index())
 res["target"] = res.metric == res.shock + "_x"
+# Detection counts and their exact (Clopper-Pearson) 95% intervals: how far the few draws pin down the rate
+res["draws"] = np.where(res["f"] == 0, 1, np.where(res["shock"] == "hub", N_HUB, N_SEEDS))
+res["detected"] = (res.flagged * res.draws).round().astype(int)
+res["rate_lo"] = beta.ppf(0.025, res.detected, res.draws - res.detected + 1).clip(0)
+res["rate_hi"] = beta.ppf(0.975, res.detected + 1, res.draws - res.detected)
+res.loc[res.detected == 0, "rate_lo"] = 0.0
+res.loc[res.detected == res.draws, "rate_hi"] = 1.0
 res["share_of_links"] = res.links / res.event.map({e: G[t].number_of_edges() for e, t in EVENTS.items()})
 res.to_csv(style.TAB / "positive_control.csv", index=False)
 res[res.target].drop(columns=["metric", "target"]).round(3)
@@ -193,8 +201,8 @@ smallest
 # %% [markdown]
 # ### The most that the calibrated test can show
 # Add an arbitrarily large constant to one metric from the event season on, and leave everything else as
-# observed: the p and q that the test gives to the largest possible lasting shock. Here the "changes" p is exact,
-# because it sits on the floor that twelve seasons set (1/495), where simulation noise would decide the q.
+# observed: the p and q that the test gives to the largest possible lasting shock. All p-values are
+# exact, so none can fall below the floor that twelve seasons set (1/495).
 
 # %%
 limit = []
@@ -202,11 +210,10 @@ for ev, t in EVENTS.items():
     for m in TOPO:
         P = {n: PANEL[n].copy() for n in NETS}
         P["all"].loc[t:, m] += 1000 * PANEL["all"][m].std()
-        _, p_levels, p, _ = calibrated(P["all"], DATES)
-        exact = {e: max(p_levels.loc[e, m], exact_p_changes(P["all"][m], e)) for e in EVENTS.values()}
-        ps = [exact[e] if x == m else p.loc[e, x] for e in EVENTS.values() for x in TOPO]
+        _, _, p, _ = calibrated(P["all"], DATES)
+        ps = [p.loc[e, x] for e in EVENTS.values() for x in TOPO]
         i = list(EVENTS).index(ev) * len(TOPO) + TOPO.index(m)
-        limit.append({"event": ev, "metric": m, "p": exact[t], "q": bh(np.r_[ps, money_p])[i], "p_floor": smallest_p(len(SEASONS))})
+        limit.append({"event": ev, "metric": m, "p": p.loc[t, m], "q": bh(np.r_[ps, money_p])[i], "p_floor": smallest_p(len(SEASONS))})
 limit = pd.DataFrame(limit)
 limit.to_csv(style.TAB / "positive_control_limit.csv", index=False)
 limit.round(4)

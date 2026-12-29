@@ -10,7 +10,9 @@ the rewiring that joins the two highest-degree nodes and the two lowest (assorta
 or the highest with the lowest and the middle two (disassortative direction). The proposal is
 accepted only if it strictly increases (resp. decreases) S and keeps the graph simple and
 connected. The search stops after `patience_per_edge * L` consecutive failed attempts (no
-improvement found), or at the hard cap `max_attempts_per_edge * L` attempts.
+improvement found), or at the hard cap `max_attempts_per_edge * L` attempts. It accepts improvements only,
+so it ends at a network that no single swap it tries can improve: r_min and r_max are approximate bounds,
+not proven extremes. `bound` repeats the search from randomised starting networks (structural_constraints.py).
 
 `connected_random_rewire` is the Maslov & Sneppen (2002) swap of nulls.py restricted to swaps
 that keep the graph connected, so that r_rand is comparable with r_min and r_max.
@@ -168,6 +170,13 @@ def connected_random_rewire(G: nx.Graph, seed: int = 0, swaps_per_edge: int = 10
             edges[i], edges[j] = (min(a, d), max(a, d)), (min(b, c), max(b, c))
             done += 1
     return _graph(G, edges)
+
+
+def bound(job) -> tuple:
+    """(key, direction, start, r) of one search; start 0 is the network itself, the others connected randomisations."""
+    key, G, direction, start, patience = job
+    H = G if start == 0 else connected_random_rewire(G, seed=500 + start)
+    return key, direction, start, extreme_rewire(H, direction, seed=100 + start, patience_per_edge=patience)[1]["r"]
 
 
 def assortativity_range(G: nx.Graph, n_random: int = 20, seed: int = 0, patience_per_edge: int = 20,

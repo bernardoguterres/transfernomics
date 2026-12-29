@@ -1,5 +1,5 @@
 event,metric,pct_change,largest_everywhere
-Neymar,log_fees,0.356194254102712,False
+Neymar,log_fees,0.36137104819068966,False
 Neymar,median_log_premium,0.04582503316759442,False
 Neymar,gini_spending,0.007897029946052264,False
 Neymar,top20_buyer_share,0.020086971286957658,False
@@ -12,7 +12,7 @@ Neymar,rich_club20_x,-0.0037454545454545306,False
 Neymar,modularity_x,-0.0025810293260868015,False
 Neymar,avg_path_x,-0.011189345011749986,False
 Neymar,giant_frac_x,-0.009831972123941275,False
-Ronaldo,log_fees,0.5259023051718799,False
+Ronaldo,log_fees,0.5515785935837069,False
 Ronaldo,median_log_premium,0.05765225534751979,False
 Ronaldo,gini_spending,-0.002358551272731368,False
 Ronaldo,top20_buyer_share,-0.09497380712891883,False

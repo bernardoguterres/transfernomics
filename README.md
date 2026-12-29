@@ -11,14 +11,20 @@ flowing through it?
 
 ## Key findings
 
-* We find no firm evidence that either event rewired the network's structure. The share of spending outside the Big-5
+* We find no firm evidence that either event rewired the network's structure. The results are consistent with a network
+  that held, but do not establish that nothing changed. The share of spending outside the Big-5
   leagues rose at the Saudi date, but the surge coincides with the PIF takeover and the post-COVID recovery, so we do not
   attribute the rise to any one cause. Of 13 measures, one change per event is *robust* (at least 5%, and among
   the two largest of nine candidate dates on all clubs, on tracked clubs and on a fixed panel, called `balanced` in the code): the share spent
   outside the Big-5 at the Saudi date (26% to 35%, about three quarters of the rise paid by Saudi clubs) and clustering at Neymar's date
   (1.9% to 2.6%). The first holds with every window and in four of five versions of the data
   (`tables/history_steps.csv`). The second fails with other windows and did not last, and we detect no clear additional rise
-  among the clubs that Neymar's fee reached. Twelve seasons limit statistical power: none of the 26 event tests survives correction for multiple tests.
+  among the clubs that Neymar's fee reached. Twelve seasons limit statistical power: none of the 26 event tests survives correction for multiple tests
+  (Benjamini-Hochberg or Holm; `tables/calibrated_steps.csv`).
+* Undisclosed fees are not confirmed free transfers. If they were paid as often as comparable disclosed moves, the share spent
+  outside the Big-5 still rises (by 26% instead of 34.5%) and passes. If every one hid a sale, an extreme case, the
+  answer depends on the price given to them: +2% (fails) at the fee-to-value ratios of similar sales, +19% (passes) at the median ratio
+  (`tables/missing_fees.csv`). Over both sources 62% of moves have an unknown fee and 22% are recorded as free (`tables/missing_fees_shares.csv`).
 * Missing records can create a result. The main dataset has no transfers for more than half of its players. On it
   alone, two-way trading beyond chance rose by 109% at Neymar's date and passed the three robustness checks; with the
   missing players added it rises by 19% and fails.
@@ -26,16 +32,21 @@ flowing through it?
   partners (those they already had), after either event. Clubs that
   trade with each other are not independent, so each difference is also ranked among placebos; the interval at Neymar's
   date is probably too narrow (`tables/exposed_interval_check.csv`).
+* About 7-8% of the links of the two seasons before each event survived into the two after it, within the range of the other
+  dates (5-8%); 5-7% of the later links already existed (`tables/partners.csv`).
 * Between the events, structure may have changed in 2022/23, the season Ronaldo moved: clubs with similar numbers of
   partners traded more with each other, though not robustly with equal numbers of links. The change is as large without the Saudi clubs and comes mostly from links that involve Big-5
   clubs (`tables/break_by_league.csv`). Paths also became shorter, but no more than in random networks with the same
   degrees, so that reflects more links after COVID.
 * What passes depends on the measure. Transitivity, a second measure of clustering, passes at the Saudi date (with or
   without Saudi clubs) and not at Neymar's; with every season cut to the same number of links, neither measure passes
-  at either date (`tables/equal_links.csv`), though that check is strict: random removal itself lowers clustering.
-* A positive control shows what the design can see. Shocks planted in the real networks are noticed once a few per
+  at either date (`tables/equal_links.csv`), though that check is strict: random removal itself lowers clustering. The local measure counts every
+  club once, so clubs with 2-4 partners drive it; transitivity counts every triple, so hubs do (`tables/clustering_by_degree.csv`).
+  A null model that keeps each club's number of partners gives the same robust changes (`tables/undirected_null_steps.csv`).
+* A sensitivity check, not a power calculation, shows what the design can see. Shocks planted in the real networks are noticed once a few per
   cent of links move towards a denser elite, triangles, tighter communities or two-way trading. A Saudi hub shows in
-  the league's betweenness rank before it shows in the network metrics.
+  the league's betweenness rank before it shows in the network metrics, which noticed
+  even the largest one in only 2 of 8 draws.
 * Neymar's fee was mostly recycled within the Big-5 leagues (65%, the same share as of all fees); at the Saudi date a larger share of all spending came from buyers outside them.
 * Neymar's €222m reached far, but within the range of other large fees. A time-respecting cascade
   model traces it to 231 clubs, the 87th percentile of fully observed large sales after adjusting
@@ -64,7 +75,7 @@ flowing through it?
   transfer of the decade was Ronaldo's €17m return to Manchester United (2021), and four of the ten
   most-viewed moves were free. The four most-viewed moves outside the two events (Ronaldo to Juventus
   and to Manchester United, Messi to PSG, Mbappé to Real Madrid) show no clear extra rise in premiums near their clubs.
-* Removal simulation: removing the fifth of clubs with the most partners leaves 25% of clubs in the
+* Removal simulation: removing the fifth of clubs with the most partners leaves 25% of the original clubs in the
   main group in 2023/24, against 67% for a random fifth. Compared with rewired networks
   with the same degrees, the change in robustness ranks 7th of nine dates at Neymar's date and 4th at the Saudi date.
 * Saudi clubs became a major source of income for some European sellers, yet removing them changes
@@ -155,9 +166,9 @@ the executed versions with outputs. All random procedures are seeded.
 | `11_sensitivity` | step test with one, two or three seasons on each side; time-respecting paths with other time windows (summer, winter, calendar year, two seasons); reciprocal pairs among clubs paid by large sales |
 | `12_blockbusters` | the most talked-about transfers by Wikipedia page views; cascade, price test with placebos and season test for the four most-viewed moves outside the two events; whether the 2017/18 rise in two-way trading belongs to that season's large sales |
 | `13_owners_agents` | Gulf-owned buyers (fee share, premium against league peers, resale, spending rank before and after takeovers) and agents at the time of the 63 large or famous moves; ownership dates and agents with sources in `data/external/` |
-| `14_calibrated` | Calibrated permutation test of every step change (two null models that shuffle the twelve seasons jointly across metrics; Benjamini–Hochberg over the 26 event tests; joint tests per date); module `src/steptest.py` |
+| `14_calibrated` | Permutation test of every step change (two null models that reorder the twelve seasons jointly across metrics, with all 495 and 2,970 distinct assignments listed; Benjamini–Hochberg and Holm over the 26 event tests; joint tests per date); module `src/steptest.py` |
 | `15_positive_control` | structural shocks of known size planted in the real networks (module `src/planted.py`): which would the step test flag, and how large must a Saudi hub be? Draws the report's main figure |
-| `16_partners` | who trades with whom, followed directly (module `src/partners.py`): share of links that already existed, league-to-league mixing; and the step test on all permanent moves, free ones included |
+| `16_partners` | who trades with whom, followed directly (module `src/partners.py`): share of links that already existed, survival, dissolution and Jaccard overlap of links at all nine dates, league-to-league mixing; and the step test on all permanent moves, free ones included |
 | `17_robust_changes` | total fees ranked in euros and in logs |
 | `18_exposed_clubs` | did the clubs that the money reached change partners? Clubs compared at one date, with placebo sales, buyers and dates (module `src/exposure.py`) |
 
@@ -172,9 +183,15 @@ the seasons (`tables/rule_rate.csv`).
 (`tables/unfinished_loans*.csv`) and ranks the leagues by betweenness with leagues as the only nodes
 (`tables/betweenness_leagues_only.csv`).
 
+`src/undirected_null.py` repeats the comparison with random networks that keep each club's number of partners and splits the
+clustering steps by degree (`tables/undirected_null*.csv`, `tables/clustering_by_degree.csv`); `src/missing_fees.py` fills
+in undisclosed fees (`tables/missing_fees*.csv`); `src/communities.py` compares the communities before and after each date
+(`tables/community_persistence.csv`).
+
 `run_notebooks.sh` also runs `src/structural_constraints.py` (with notebook 01, ~6 min): for the Table 1
 networks it places the observed degree assortativity within the range reachable by degree-preserving,
-connected rewiring (Zhou & Mondragón 2007; `tables/assort_range.csv`) and compares path length and
+connected rewiring (approximate bounds; Zhou & Mondragón 2007; `tables/assort_range.csv`, other starting networks in
+`tables/assort_bounds_check.csv`) and compares path length and
 clustering with Erdős–Rényi graphs of the same size (`tables/small_world.csv`).
 
 The main dataset has no transfers for almost every player last seen in its competitions before 2023/24.

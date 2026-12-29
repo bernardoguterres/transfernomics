@@ -132,7 +132,7 @@ def test_joint_pvalue_is_calibrated_for_correlated_metrics():
     for r in range(200):
         e = rng.normal(size=12)
         y = pd.DataFrame({"a": np.cumsum(e), "b": np.cumsum(e + 0.1 * rng.normal(size=12))}, index=range(2014, 2026))
-        ps.append(joint_pvalues(*null_steps(y, [2019], "changes", 200, seed=r)).iloc[0])
+        ps.append(joint_pvalues(*null_steps(y, [2019], "changes")).iloc[0])
     assert abs((np.array(ps) <= 0.2).mean() - 0.2) < 0.09
 
 

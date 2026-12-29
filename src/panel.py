@@ -48,8 +48,8 @@ MONEY = ["log_fees", "median_log_premium", "gini_spending", "top20_buyer_share",
 NULLED = ["reciprocity", "clustering", "assortativity", "rich_club20", "modularity", "avg_path", "giant_frac"]
 STORED = [*NULLED, "transitivity"]                                    # compared with the null, in this order
 TOPO = [f"{k}_x" for k in NULLED]
-LOG_RATIO = {"median_log_premium"}      # logs of a ratio: a change is read as exp(step) - 1, as the log can be zero
-LEVEL = {"log_fees": "total_fees_bn", **{f"{k}_x": f"{k}_raw" for k in STORED}}   # the raw level behind a metric
+LOGS = {"log_fees", "median_log_premium"}      # measured in logs: a change is read as exp(step) - 1
+LEVEL = {**{f"{k}_x": f"{k}_raw" for k in STORED}}   # the raw level behind a metric
 
 
 def modularity(U: nx.Graph, seed: int = 1) -> float:
@@ -142,14 +142,12 @@ def step_change(y: pd.Series, t: int, k: int = 2) -> float:
 
 def step_pct(p: pd.DataFrame, m: str, t: int, k: int = 2) -> float:
     """Size of the step as a share of the level before the date. For a metric measured as an excess over the null it
-    is the step in the excess over the raw level; for fees it is the change in euros, not in logs. The premium is the log
-    of fee / value: its zero means "fee equals value", not "nothing", so a share of its level has no meaning (and divides
-    by zero when the median fee equals the value). exp(step) - 1 is the relative change in fee / value itself."""
-    if m in LOG_RATIO:
+    is the step in the excess over the raw level. For the two metrics in logs (total fees; the premium, the log of fee /
+    value) it is exp(step) - 1, the relative change in the geometric mean, so that the size, the rank and the p-value of a
+    change all describe the same step."""
+    if m in LOGS:
         return float(np.expm1(step_change(p[m], t, k)))
-    level = p[LEVEL.get(m, m)]
-    y = p[m] if m.endswith("_x") else level
-    return step_change(y, t, k) / abs(level.loc[t - k:t - 1].mean())
+    return step_change(p[m], t, k) / abs(p[LEVEL.get(m, m)].loc[t - k:t - 1].mean())
 
 
 def step_rank(y: pd.Series, t: int, k: int = 2) -> tuple[float, int]:

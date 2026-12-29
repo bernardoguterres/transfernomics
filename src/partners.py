@@ -13,13 +13,23 @@ def links(d: pd.DataFrame) -> set[tuple[int, int]]:
     return set(zip(d.src.astype(int), d.dst.astype(int)))
 
 
+def link_turnover(before: pd.DataFrame, after: pd.DataFrame) -> dict:
+    """Three shares of the links that are present in both windows (A before a date, B after it):
+    repeated |A & B| / |B| of the later links, survival |A & B| / |A| of the earlier ones (1 - survival is the share
+    dissolved), and Jaccard overlap |A & B| / |A | B|. When the market grows, the first and the second differ."""
+    a, b = links(before), links(after)
+    k = len(a & b)
+    return {"links_before": len(a), "links_after": len(b), "links_both": k, "repeated": k / len(b),
+            "survival": k / len(a), "dissolved": 1 - k / len(a), "jaccard": k / len(a | b)}
+
+
 def repeated_links(before: pd.DataFrame, after: pd.DataFrame, n_null: int = 50) -> dict:
-    """Share of the links after a date that already existed before it, and its mean when the later network is
-    rewired with the same in- and out-degrees."""
+    """`link_turnover`, and the mean share of repeated links when the later network is rewired with the same in- and
+    out-degrees."""
     old, new = links(before), links(after)
     G = nx.DiGraph(sorted(new))
     null = [len(old & set(rewire_directed(G, seed=i).edges())) / len(new) for i in range(n_null)]
-    return {"links_after": len(new), "repeated": len(old & new) / len(new), "repeated_null": float(np.mean(null))}
+    return {**link_turnover(before, after), "repeated_null": float(np.mean(null))}
 
 
 def _tv(code, post, k):

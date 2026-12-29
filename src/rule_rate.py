@@ -16,7 +16,7 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from networks import ROOT, SEASONS  # noqa: E402
-from panel import LEVEL, LOG_RATIO, MONEY, TOPO, load_panels  # noqa: E402
+from panel import LEVEL, LOGS, MONEY, TOPO, load_panels  # noqa: E402
 
 NETS = ("baseline", "tracked", "balanced")
 METRICS = MONEY + TOPO
@@ -38,10 +38,8 @@ def rule(Y: np.ndarray) -> np.ndarray:
     level = np.stack([(Y[..., i - 2, k:] + Y[..., i - 1, k:]) / 2 for i in pos], axis=-2)
     size = np.abs(step[..., :k])
     rank = (size[..., None, :, :] >= size[..., :, None, :] - 1e-12).sum(axis=-2)
-    excess = np.array([m.endswith("_x") for m in METRICS])          # else the step in the level itself (fees in euros)
-    ratio = np.array([m in LOG_RATIO for m in METRICS])             # logs of a ratio, as in panel.step_pct
-    share = np.abs(np.where(ratio, np.expm1(np.where(ratio, step[..., :k], 0)),
-                            np.where(excess, step[..., :k], step[..., k:]) / np.where(ratio, 1, level)))
+    logs = np.array([m in LOGS for m in METRICS])                  # as in panel.step_pct
+    share = np.abs(np.where(logs, np.expm1(np.where(logs, step[..., :k], 0)), step[..., :k] / np.where(logs, 1, level)))
     return (rank <= 2).all(axis=-3) & (share[..., 0, :, :] >= 0.05)
 
 

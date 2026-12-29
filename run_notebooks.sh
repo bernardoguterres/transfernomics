@@ -26,6 +26,12 @@ fi
 if [ $# -eq 0 ]; then echo "== break_attribution"; python ../src/break_attribution.py; fi
 # The step test at an equal number of links per season, and how often the rule passes for random orders of the seasons.
 if [ $# -eq 0 ]; then echo "== equal_links, rule_rate"; python ../src/equal_links.py; python ../src/rule_rate.py; fi
+# The structural measures against an undirected null and clustering by degree class; whether communities persist; and the
+# money measures with undisclosed fees filled in.
+if [ $# -eq 0 ]; then
+  echo "== undirected_null, communities, missing_fees"
+  python ../src/undirected_null.py; python ../src/communities.py; python ../src/missing_fees.py
+fi
 # Loans still running when the data end, and league betweenness with leagues as the only nodes.
 if [ $# -eq 0 ]; then echo "== unfinished_loans"; python ../src/unfinished_loans.py; fi
 # The main results on other versions of the data and on a longer history.

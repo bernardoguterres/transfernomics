@@ -26,12 +26,14 @@ def test_step_rank_uses_absolute_size_and_only_dates_with_full_windows():
     assert d == -1 and r == 4
 
 
-def test_step_pct_measures_the_excess_against_the_raw_level_and_fees_in_euros():
+def test_step_pct_measures_the_excess_against_the_raw_level_and_fees_from_the_log_step():
     p = pd.DataFrame({"m_raw": [2.0] * 8, "log_fees": np.log([1.0, 1, 1, 2, 2, 2, 2, 2]),
                       "total_fees_bn": [1.0, 1, 1, 2, 2, 2, 2, 2]}, index=range(2014, 2022))
     p["reciprocity_raw"], p["reciprocity_x"] = 4.0, [0.0, 0, 0, 1, 1, 1, 1, 1]
     assert step_pct(p, "reciprocity_x", 2017) == pytest.approx(0.25)   # one point of excess on a level of four
     assert step_pct(p, "log_fees", 2017) == pytest.approx(1.0)         # fees doubled
+    p["log_fees"] = np.log([1.0, 4, 4, 4, 4, 4, 4, 4])                 # geometric mean before: 2, after: 4
+    assert step_pct(p, "log_fees", 2016) == pytest.approx(1.0)
 
 
 @pytest.mark.parametrize("file", [FILE, FILE_MOVEMENT])

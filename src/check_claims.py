@@ -669,8 +669,16 @@ claim("No date moves topology or money jointly at p < 0.05",
       not (cj_[["money", "topology"]] < 0.05).any().any())
 claim("Section 4.3: the lowest joint topology p of the nine dates is at 2022/23 (the post-COVID date)",
       cj_.topology.idxmin() == 2022 and len(cj_) == 9)
-claim("Notebook 14 uses the 20,000 shuffles quoted in the text",
-      "N_PERM = 20000" in (TAB.parent / "notebooks" / "14_calibrated.py").read_text())
+claim("Holm's correction, valid under any dependence between the tests, leaves nothing either: all 26 adjusted p-values are 1",
+      (cs_.holm == 1).all() and (cs_.q <= cs_.holm).all())
+from itertools import permutations as _perm  # noqa: E402
+from math import comb as _comb  # noqa: E402
+_dd = np.diff(t("shock_metric_panel", index_col=0).clustering_x)
+_ord = np.array([abs(_dd[a] + 2 * _dd[b] + _dd[c]) for a, b, c in _perm(range(11), 3)])
+claim("The exact p of the 'changes' null equals a direct count over every ordered choice of three of the eleven changes",
+      abs((_ord >= abs(_dd[1] + 2 * _dd[2] + _dd[3]) - 1e-12).mean()
+          - cs_.set_index(["event", "metric"]).p_changes[("Neymar", "clustering_x")]) < 1e-12
+      and 11 * _comb(10, 2) == 495 and _comb(12, 2) * _comb(10, 2) == 2970)
 claim("Unit tests show a single-season jump cannot reach small p under the changes null (text: rarely below 0.05)",
       "test_single_season_jump_cannot_reach_small_p_under_changes_null" in (TAB.parent / "tests" / "test_core.py").read_text())
 fc_ = t("fact_check")
@@ -811,6 +819,53 @@ claim("Partners: the share of repeated links at both events lies strictly inside
       all(_pt.loc[(l, "baseline", d), "repeated"] > _pt.loc[(l, "baseline")].repeated.min()
           and _pt.loc[(l, "baseline", d), "repeated"] < _pt.loc[(l, "baseline")].repeated.max()
           for l in ("paid", "movement") for d in (2017, 2023)))
+claim("Partners: survival, dissolution and overlap follow from the counts, and survival at both events lies inside the range of the other dates",
+      np.allclose(_pt.survival, _pt.links_both / _pt.links_before) and np.allclose(_pt.survival + _pt.dissolved, 1)
+      and np.allclose(_pt.repeated, _pt.links_both / _pt.links_after)
+      and np.allclose(_pt.jaccard, _pt.links_both / (_pt.links_before + _pt.links_after - _pt.links_both))
+      and all(_pb.survival.min() < _pb.survival[d] < _pb.survival.max() for d in (2017, 2023))
+      and all(_pb.jaccard.min() < _pb.jaccard[d] < _pb.jaccard.max() for d in (2017, 2023)))
+_un = t("undirected_null_steps")
+_same = _un.pivot(index=["layer", "metric", "date"], columns="null", values="passes")
+claim("Undirected null: the same changes pass as with the directed one, at all nine dates and in both layers",
+      (_same.directed == _same.undirected).all() and len(_same) == 90
+      and set(map(tuple, _un[(_un.layer == "paid") & (_un.null == "undirected") & _un.passes][["metric", "date"]].to_numpy()))
+      == {("clustering", 2017), ("transitivity", 2023), ("assortativity", 2022)})
+_cd = t("clustering_by_degree").set_index(["date", "metric"])
+claim("Clustering by degree: clubs with 2-4 partners carry over four fifths of the rise at Neymar's date; hubs over nine tenths of transitivity's at the Saudi date",
+      _cd.loc[(2017, "clustering"), "low"] > 0.8 * _cd.loc[(2017, "clustering"), "total"] > 0
+      and _cd.loc[(2023, "transitivity"), "high"] > 0.9 * _cd.loc[(2023, "transitivity"), "total"] > 0 > _cd.loc[(2017, "transitivity"), "high"])
+_cm = t("community_persistence").set_index("date")
+claim("Communities: the partition changes no more at the Saudi date than at other dates, but most of the Saudi clubs' company does",
+      _cm.ari.idxmax() == 2023 and _cm.company[2023] < 0.15 and (_cm.ari < _cm.ari_seeds).all() and 0.8 < _cm.saudi_before[2023] < 0.9
+      and _cm.saudi_after[2023] > 0.99)
+_bc3 = t("assort_bounds_check")
+claim("Assortativity bounds: new starting networks move no position by 0.001 or more",
+      (_bc3.position_best - _bc3.position).abs().max() < 0.001 and (_bc3.position_rand_best - _bc3.position_rand).abs().max() < 0.001)
+_mf = t("missing_fees").set_index(["scenario", "metric", "date"]).sort_index()
+_ms = t("missing_fees_saudi").set_index(["scenario", "season"])
+_st3 = t("shock_step_tests").set_index(["metric", "event"])["pct_change"]
+claim("Undisclosed fees: with recorded fees the script gives the report's steps",
+      all(abs(_mf.loc[("recorded", m, d), "pct"] - _st3[(m, e)]) < 1e-5 for m in ("log_fees", "median_log_premium", "gini_spending",
+          "top20_buyer_share", "non_big5_buyer_share", "big5_seller_share") for e, d in (("Neymar", 2017), ("Ronaldo", 2023))))
+claim("Undisclosed fees: filled in from comparable moves, the share spent outside the Big-5 passes in every draw and no other money measure passes in most draws at either event",
+      _mf.loc[("same odds", "non_big5_buyer_share", 2023), "passes"] == 1
+      and all(_mf.loc[("same odds", m, d), "passes"] < 0.5 for m in _mf.loc["same odds"].index.levels[0] for d in (2017, 2023)
+              if (m, d) != ("non_big5_buyer_share", 2023)))
+claim("Undisclosed fees: if all were sales, that rise fails at drawn fee ratios and passes in every draw at the median ratio",
+      _mf.loc[("all paid", "non_big5_buyer_share", 2023), "pct"] < 0.05 and _mf.loc[("all paid", "non_big5_buyer_share", 2023), "passes"] == 0
+      and 0.15 < _mf.loc[("all paid, median", "non_big5_buyer_share", 2023), "pct"] < 0.22 and _mf.loc[("all paid, median", "non_big5_buyer_share", 2023), "passes"] == 1)
+_fsh = t("missing_fees_shares").set_index("players")
+from networks import load_clean as _lcl
+_fsd = _lcl()[0].query("2014 <= season <= 2025").fee
+claim("Undisclosed fees: 16% of moves have a fee, 22% are recorded as free and 62% are unknown; in the main dataset 30% are blank",
+      np.allclose([(_fsd > 0).mean(), (_fsd == 0).mean(), _fsd.isna().mean()], _fsh.loc["all", ["paid", "free", "unknown"]].astype(float), atol=1e-5)
+      and round(100 * _fsh.unknown["all"]) == 62 and round(100 * _fsh.unknown["main dataset"]) == 30 and _fsh.free["added"] == 0)
+claim("Links: survival at both events lies within the range of the nine dates; Neymar's date is near the top of it",
+      (lambda x: x.survival.min() < x.survival[2023] < x.survival[2017] < x.survival.max())(t("partners").query("layer == 'paid' and network == 'baseline'").set_index("date")))
+claim("Undisclosed fees: the Saudi league stays a top-three buyer and a sink in every version",
+      (_ms.loc[[(s, 2023) for s in ("same odds", "all paid", "all paid, median")], "spending_rank_hi"] <= 3).all()
+      and (_ms.loc[[(s, 2023) for s in ("same odds", "all paid", "all paid, median")], "sink_lo"] > 0.9).all())
 _pc = t("positive_control_smallest").set_index(["event", "shock"])
 _ph = t("positive_control_hub").set_index(["f", "season"])
 _pl9 = t("positive_control_limit")

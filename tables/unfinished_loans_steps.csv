@@ -1,5 +1,5 @@
 version,layer,date,metric,pct,rank_baseline,rank_tracked,rank_balanced,robust
-kept,paid,2017,log_fees,0.35493986321755666,5,5,5,False
+kept,paid,2017,log_fees,0.3601505226943793,5,5,5,False
 kept,paid,2017,median_log_premium,0.0451452635311652,6,5,9,False
 kept,paid,2017,gini_spending,0.00784379040625003,2,9,6,False
 kept,paid,2017,top20_buyer_share,0.019665964672505695,9,9,8,False
@@ -12,7 +12,7 @@ kept,paid,2017,rich_club20_x,-0.07142857142857145,6,5,1,False
 kept,paid,2017,modularity_x,-0.007857111424690725,7,7,2,False
 kept,paid,2017,avg_path_x,-0.0004458898365611902,9,8,9,False
 kept,paid,2017,giant_frac_x,-0.011106876606854815,5,6,6,False
-kept,paid,2023,log_fees,0.5227539929680752,2,2,4,False
+kept,paid,2023,log_fees,0.5481534601416169,2,2,4,False
 kept,paid,2023,median_log_premium,0.058571167502056334,5,4,2,False
 kept,paid,2023,gini_spending,-0.0037137097283174874,6,2,3,False
 kept,paid,2023,top20_buyer_share,-0.09438441924391804,2,2,3,False
@@ -25,7 +25,7 @@ kept,paid,2023,rich_club20_x,-0.12619047619047605,5,9,4,False
 kept,paid,2023,modularity_x,0.02627756996645046,2,1,7,False
 kept,paid,2023,avg_path_x,0.019508454740598025,4,7,4,False
 kept,paid,2023,giant_frac_x,0.021771943892601817,2,2,8,False
-equal,paid,2017,log_fees,0.3549127943332665,5,5,5,False
+equal,paid,2017,log_fees,0.36003827873025573,5,5,5,False
 equal,paid,2017,median_log_premium,0.04446593573418705,6,5,8,False
 equal,paid,2017,gini_spending,0.008047774192831317,2,9,6,False
 equal,paid,2017,top20_buyer_share,0.019984232635947223,9,9,8,False
@@ -38,7 +38,7 @@ equal,paid,2017,rich_club20_x,-0.05178571428571432,6,6,7,False
 equal,paid,2017,modularity_x,0.007839879772601217,6,6,9,False
 equal,paid,2017,avg_path_x,-0.0009197744943269724,9,6,8,False
 equal,paid,2017,giant_frac_x,-0.013907864410959082,4,6,8,False
-equal,paid,2023,log_fees,0.5251621353281614,2,2,3,False
+equal,paid,2023,log_fees,0.5508006489606881,2,2,3,False
 equal,paid,2023,median_log_premium,0.059860381595149184,5,4,2,False
 equal,paid,2023,gini_spending,-0.0028202224381596195,6,2,3,False
 equal,paid,2023,top20_buyer_share,-0.09457812713865879,2,2,3,False

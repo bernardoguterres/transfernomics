@@ -297,8 +297,8 @@ from steptest import bh, calibrated, joint_pvalues, null_steps, pvalues, step  #
 @pytest.mark.parametrize("method", ["changes", "levels"])
 def test_null_steps_observed_match_step(method):
     y = pd.Series([1.0, 3.0, 2.0, 7.0, 4.0, 6.0], index=range(2014, 2020))
-    obs, null = null_steps(pd.DataFrame({"a": y}), [2016, 2017, 2018], method, n_perm=10)
-    assert null.shape == (10, 3, 1)
+    obs, null = null_steps(pd.DataFrame({"a": y}), [2016, 2017, 2018], method)
+    assert null.shape == ({"changes": 5 * 6, "levels": 15 * 6}[method], 1)
     if method == "changes":
         for t in (2016, 2017, 2018):
             assert obs.loc[t, "a"] == pytest.approx(step(y, t))
@@ -314,7 +314,7 @@ def test_step_pvalues_calibrated_under_their_null(method):
     for r in range(300):
         e = rng.normal(size=12)
         y = pd.Series(np.cumsum(e) if method == "changes" else 0.3 * np.arange(12) + e, index=range(2014, 2026))
-        obs, null = null_steps(pd.DataFrame({"a": y}), [2019], method, n_perm=300, seed=r)
+        obs, null = null_steps(pd.DataFrame({"a": y}), [2019], method)
         ps.append(pvalues(obs, null).iloc[0, 0])
     ps = np.array(ps)
     assert abs((ps <= 0.10).mean() - 0.10) < 0.05 and abs((ps <= 0.5).mean() - 0.5) < 0.09
@@ -322,14 +322,14 @@ def test_step_pvalues_calibrated_under_their_null(method):
 
 def test_single_season_jump_cannot_reach_small_p_under_changes_null():
     y = pd.Series([0, 0.1, -0.1, 0.05, 0, 5, 5.1, 4.9, 5, 5.05, 4.95, 5.0], index=range(2014, 2026))
-    obs, null = null_steps(pd.DataFrame({"a": y}), [2019], "changes", n_perm=4000, seed=1)
+    obs, null = null_steps(pd.DataFrame({"a": y}), [2019], "changes")
     assert pvalues(obs, null).iloc[0, 0] > 0.03  # the jump lands in the middle in about 1 shuffle in 11
 
 
 def test_calibrated_detects_a_sustained_step():
     y = pd.Series([0, 0.1, -0.1, 0.05, 2, 5, 8, 8.1, 7.9, 8.05, 7.95, 8.0], index=range(2014, 2026))
     panel = pd.DataFrame({"a": y, "b": -y})
-    pc, pl, p, joint = calibrated(panel, [2019], {"both": ["a", "b"]}, n_perm=3000, seed=1)
+    pc, pl, p, joint = calibrated(panel, [2019], {"both": ["a", "b"]})
     assert (p.iloc[0] < 0.05).all() and (p >= pc).all().all() and (p >= pl).all().all()
     assert joint.loc[2019, "both"] < 0.05
 
