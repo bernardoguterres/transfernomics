@@ -887,6 +887,35 @@ claim("5: Saudi Arabia was already a sink before the surge (index above 0.5 in 2
 _mvs = t("movement_steps")
 claim("Movement layer (free moves included): no topology metric passes the robustness rule at either event date",
       not _mvs[_mvs.date.isin([2017, 2023])].passes.any() and _mvs.metric.nunique() == 7)
+claim("Appendix B: on the movement layer no measure passes at any date; at Neymar's none ranks above 4th on all clubs; at the Saudi "
+      "date path length is the largest step on all clubs, but below 5% and outside the top two on the fixed panel",
+      not _mvs.passes.any() and _mvs[_mvs.date == 2017].rank_baseline.min() == 4
+      and (lambda r: r.rank_baseline == 1 and 0.04 < r["pct_change"] < 0.05 and r.rank_balanced == 3)(_mvs.query("date == 2023 and metric == 'avg_path_x'").iloc[0]))
+_pc1 = t("partner_clubs").query("league == 'SA1'").set_index(["layer", "date"])
+_pc2 = t("partner_clubs_saudi").set_index(["layer", "first_season"])
+claim("Saudi clubs' partner clubs: the largest relative rise of the 32 leagues at the Saudi date, in both layers",
+      all(_pc1.rank_ratio[(k, 2023)] == 1 and _pc1.after[(k, 2023)] > 1.5 * _pc1.before[(k, 2023)] for k in ("paid", "movement"))
+      and t("partner_clubs").league.nunique() == 32)
+claim("Saudi clubs' partner clubs: from a low base (most leagues still have more), and in the paid layer also the largest rise at Neymar's date",
+      all(_pc1.rank_after[(k, 2023)] > 16 for k in ("paid", "movement")) and _pc1.rank_ratio[("paid", 2017)] == 1)
+claim("Saudi clubs' partner clubs: the rise remains on the fixed panel and with the relegated clubs, and passes every earlier pair of seasons",
+      all(_pc2.loc[(k, 2023), c] > 1.5 * _pc2.loc[(k, 2021), c] for k in ("paid", "movement") for c in ("partners", "partners_fixed_panel", "partners_with_relegated"))
+      and all(_pc2.loc[k].partners.loc[:2021].max() < _pc2.loc[(k, 2023), "partners"] for k in ("paid", "movement")))
+_cal = t("calibrated_steps").query("event == 'Ronaldo'").set_index("metric")
+claim("5: at the Saudi date modularity has a smaller p than the share spent outside the Big-5; after correction both are equal and not significant",
+      _cal.p["modularity_x"] < _cal.p["non_big5_buyer_share"] and round(_cal.q["modularity_x"], 2) == round(_cal.q["non_big5_buyer_share"], 2) > 0.9)
+claim("5: Saudi Arabia ranked 11th-20th by spending in the four seasons before the surge and in the top five in each season since",
+      (lambda r: r.loc[2019:2022].min() == 11 and r.loc[2019:2022].max() == 20 and r.loc[2023:].max() <= 5)(
+          t("league_ranks").query("league == 'Saudi Pro League'").set_index("season").spending_rank))
+_cmp = t("community_persistence").set_index("date")
+claim("Appendix C: communities before and after the Saudi date agree more than at any other date, but less than two runs on one network",
+      _cmp.ari.idxmax() == 2023 and _cmp.ari[2023] < _cmp.ari_seeds[2023])
+_rc = t("rich_club_summary").set_index("window")
+claim("Appendix C: the rich-club coefficient of the 50 and 100 best-connected clubs is above 1 in all four windows",
+      (_rc.loc[["neymar_pre", "neymar_post", "ronaldo_pre", "ronaldo_post"], ["rho_top50", "rho_top100"]] > 1).all().all())
+claim("3.2: the club comparison leaves the Saudi clubs out at the Saudi date only (notebook 18)",
+      (lambda s: "club_changes(df, league, t, drop=SAUDI) for t in (2017, 2019, 2021, 2023)" in s
+       and "changes = {t: club_changes(df, league, t) for t in" in s)((TAB.parent / "notebooks" / "18_exposed_clubs.py").read_text()))
 _al = t("sensitivity_step_width").query("k == 2")
 def _fee_step(net, y):
     f = t("metric_panels").query("network == @net").set_index("season").total_fees_bn

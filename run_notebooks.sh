@@ -34,5 +34,7 @@ if [ $# -eq 0 ]; then
 fi
 # Loans still running when the data end, and league betweenness with leagues as the only nodes.
 if [ $# -eq 0 ]; then echo "== unfinished_loans"; python ../src/unfinished_loans.py; fi
+# How many clubs outside its league each league trades with (report, Section 4.2).
+if [ $# -eq 0 ]; then echo "== saudi_partners"; python ../src/saudi_partners.py; fi
 # The main results on other versions of the data and on a longer history.
 if [ $# -eq 0 ]; then echo "== history"; python ../src/history.py; fi

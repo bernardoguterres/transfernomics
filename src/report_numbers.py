@@ -707,6 +707,26 @@ M.update(ClPre=_twm("clustering_raw", 2015, 2016), ClPost=_twm("clustering_raw",
          NbLast=pct(_tw.loc[2025, "non_big5_buyer_share"]))
 _fg = t("club_network_figure").set_index("window")
 M.update(FigSaLinksPre=_num[int(_fg.saudi_links["before"])], FigSaLinksPost=f0(_fg.saudi_links["after"]), FigClubs=f0(_fg.clubs["after"]))
+# distinct partner clubs of the Saudi league (src/saudi_partners.py), its money against its structure, and the movement layer
+_sp1 = t("partner_clubs").query("league == 'SA1'").set_index(["layer", "date"])
+_sp2 = t("partner_clubs_saudi").set_index(["layer", "first_season"])
+M.update(SpPaidPre=f0(_sp1.before[("paid", 2023)]), SpPaidPost=f0(_sp1.after[("paid", 2023)]),
+         SpMovePre=f0(_sp1.before[("movement", 2023)]), SpMovePost=f0(_sp1.after[("movement", 2023)]),
+         SpPaidNeyPre=f0(_sp1.before[("paid", 2017)]), SpPaidNeyPost=f0(_sp1.after[("paid", 2017)]),
+         SpPaidPeak=f0(_sp2.loc["paid"].partners.loc[:2021].max()), SpPaidMore=f0(_sp1.rank_after[("paid", 2023)] - 1),
+         SpActPre=f0(_sp2.saudi_clubs_active[("paid", 2021)]), SpActPost=f0(_sp2.saudi_clubs_active[("paid", 2023)]))
+for _k, _c in (("Fix", "partners_fixed_panel"), ("Rel", "partners_with_relegated")):
+    M.update({f"Sp{_k}Pre": f0(_sp2.loc[("paid", 2021), _c]), f"Sp{_k}Post": f0(_sp2.loc[("paid", 2023), _c]),
+              f"Sp{_k}MovePre": f0(_sp2.loc[("movement", 2021), _c]), f"Sp{_k}MovePost": f0(_sp2.loc[("movement", 2023), _c])})
+_cs = t("calibrated_steps").query("event == 'Ronaldo'").set_index("metric")
+_nm = t("shock_step_tests").query("event == 'Ronaldo'").set_index("metric")["pct_change"]
+M.update(SpModP=f2(_cs.p["modularity_x"]), SpBothBH=f2(_cs.q["modularity_x"]),
+         SpNbPct=_pc(_nm["non_big5_buyer_share"], 1), SpModPct=_pc(_nm["modularity_x"], 1))
+_mvs = t("movement_steps").set_index(["date", "metric"])
+M.update(MvNeyBest=ordinal(_mvs.loc[2017].rank_baseline.min()), MvPathPct=_pc(_mvs.loc[(2023, "avg_path_x"), "pct_change"], 1),
+         MvPathFixed=ordinal(_mvs.loc[(2023, "avg_path_x"), "rank_balanced"]), MvClPct=_pc(_mvs.loc[(2023, "clustering_x"), "pct_change"], 0),
+         MvRcPct=_pc(_mvs.loc[(2023, "rich_club20_x"), "pct_change"], 0), MvClAll=ordinal(_mvs.loc[(2023, "clustering_x"), "rank_baseline"]),
+         MvRcAll=ordinal(_mvs.loc[(2023, "rich_club20_x"), "rank_baseline"]))
 # planted shocks: smallest noticed size per event (Table in the robustness appendix)
 _plant = []
 for _k, _l in (("reciprocity", "Two-way trading"), ("clustering", "Closed triangles"), ("rich_club20", "Denser top-20 elite"),
@@ -828,7 +848,7 @@ M.update(UnLinksMin=f1(_ug.min()), UnLinksMax=f1(_ug.max()) + "\\%", UnGap=f1(10
          CdLow=f0(_cd.loc[(2017, "clustering"), "low"]), CdTotal=f0(_cd.loc[(2017, "clustering"), "total"]),
          CdHubNey=f0(-_cd.loc[(2017, "transitivity"), "high"]), CdHubSau=f1(_cd.loc[(2023, "transitivity"), "high"]),
          CdTransSau=f1(_cd.loc[(2023, "transitivity"), "total"]),
-         CmPre=pct(_cp.saudi_before[2023]), CmPost=pct(_cp.saudi_after[2023]), CmCompany=pct(_cp.company[2023]),
+         CmPre=pct(_cp.saudi_before[2023]), CmPost=pct(_cp.saudi_after[2023]), CmCompany=pct(_cp.company[2023]), CmCompanyMin=pct(_cp.company.min()), CmCompanyMax=pct(_cp.company.max()),
          CmAri=f2(_cp.ari[2023]), CmAriMin=f2(_cp.ari.min()), CmAriMax=f2(_cp.ari.max()), CmAriSeeds=f2(_cp.ari_seeds[2023]),
          AbStarts=_num[int(_ab.starts.max())], AbMove=f"{np.ceil(1000 * np.abs(_ab_move).max()) / 1000:g}",
          MfSame=_pc(_nb3("same odds").pct, 0), MfAll=_pc(_nb3("all paid").pct, 0),
