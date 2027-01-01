@@ -16,8 +16,8 @@ In August 2017 Neymar left Barcelona for €222m, more than twice the previous r
 
 ## Key findings
 
-- **Neymar.** Followed through later purchases, the fee reaches 231 clubs, but 65% of the money traced went to clubs in Europe's top five leagues, the same share as for all fees.
-- **Saudi Arabia.** The league rose from 20th to 2nd of 32 by fees paid to other leagues in 2023/24. It ranked only 29th by betweenness, a measure of how much a league connects others.
+- **Neymar.** Followed through later purchases, the fee reaches 231 clubs, but 65% of the money traced went to clubs in Europe's top five leagues, the same share as for all fees. No market-wide money measure stood out.
+- **Saudi Arabia.** The league rose from 20th to 2nd of 32 by fees paid to other leagues in 2023/24. It stayed in the bottom half by betweenness (17th to 30th), a measure of how much a league connects others.
 - **The network as a whole.** Saudi clubs gained many trading partners, but there is no firm evidence that either event reshaped the overall structure. Twelve seasons give little statistical power, so this does not prove that nothing changed.
 
 ## Data and methodology

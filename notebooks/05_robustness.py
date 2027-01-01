@@ -51,7 +51,7 @@ facts = pd.DataFrame([
      "https://www.si.com/soccer/2017/08/31/psg-officially-announce-loan-capture-kylian-mbappe-ahead-permanent-deal-2018"],
     ["Van Dijk, Southampton → Liverpool (Jan 2018)", ds_fee("Virgil van Dijk", 2017), "£75m ≈ €84m", "✓",
      "https://www.si.com/soccer/2017/12/27/liverpool-and-southampton-officially-confirm-world-record-deal-defender-virgil-van-dijk"],
-    ["Ronaldo, Man Utd → Al-Nassr (Jan 2023)", 0.0, "free transfer (contract terminated Nov 2022)", "✓ (bridged)",
+    ["Ronaldo, Man Utd → Al-Nassr (Jan 2023)", None, "free transfer (contract terminated Nov 2022)", "✓ (bridged)",
      "https://global.espn.com/football/story/_/id/37800506/newcastle-owners-take-control-cristiano-ronaldo-saudi-club-al-nassr"],
     ["Neymar, PSG → Al-Hilal (Aug 2023)", ds_fee("Neymar", 2023), "≈ €90m", "✓",
      "https://www.thescore.com/news/2692005"],

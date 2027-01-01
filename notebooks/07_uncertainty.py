@@ -113,9 +113,12 @@ for name, kw in configs.items():
     is_focal = base.seed_index.eq(seed.name)
     fit = smf.ols("np.log1p(clubs_reached) ~ np.log(fee) + season", data=base.loc[~is_focal]).fit()
     base["res"] = np.log1p(base.clubs_reached) - fit.predict(base)
+    fit = smf.ols("np.log1p(recirculated / 1e6) ~ np.log(fee) + season", data=base.loc[~is_focal]).fit()
+    base["res_money"] = np.log1p(base.recirculated / 1e6) - fit.predict(base)
     n = base.loc[is_focal].iloc[0]
     cs.append({"configuration": name, "clubs_reached": n.clubs_reached, "multiplier": n.multiplier,
-               "percentile_reach": (base.loc[~is_focal, "res"] < n.res).mean(), "rank_raw_reach": int((base.clubs_reached > n.clubs_reached).sum() + 1)})
+               "percentile_reach": (base.loc[~is_focal, "res"] < n.res).mean(), "percentile_money": (base.loc[~is_focal, "res_money"] < n.res_money).mean(),
+               "rank_raw_reach": int((base.clubs_reached > n.clubs_reached).sum() + 1)})
 cs = pd.DataFrame(cs).set_index("configuration")
 cs.to_csv(style.TAB / "cascade_sensitivity.csv")
 cs.round(3)

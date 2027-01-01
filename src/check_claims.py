@@ -235,6 +235,11 @@ if (TAB / "cascade_sensitivity.csv").exists():
     cs = t("cascade_sensitivity", index_col=0)
     claim("Neymar cascade not exceptional under any cascade rule (percentile < 95%)", (cs.percentile_reach < 0.95).all(),
           cs.percentile_reach.round(2).to_dict())
+    _bm = t("cascade_baseline"); _nm = _bm[(_bm.player == "Neymar") & (_bm.season == 2017)].index[0]
+    claim("4.1: by money traced only two of the 99 other sales rank above Neymar's for their size, but under other rules he ranks from the 34th percentile",
+          (_bm.drop(_nm).resid_money > _bm.resid_money[_nm]).sum() == 2 and len(_bm) == 100
+          and abs(cs.percentile_money.iloc[0] - 97 / 99) < 1e-9 and cs.percentile_money.max() == cs.percentile_money.iloc[0]
+          and round(100 * cs.percentile_money.min()) == 34, cs.percentile_money.round(2).to_dict())
 
 # --- Claims added in the final review ------------------------------------------------------------------
 ow23 = t("onward_transfer_rates").query("season == 2023").set_index("league").onward_24m
@@ -1092,6 +1097,93 @@ claim("Resale model: every Saudi purchase has its full two years, 4 lies below t
 claim("Resale model: calibrated within 2 points in every tenth of the market; the departures shortfall holds without 2025/26",
       _rc.calibration_max_gap < 0.02 and _rc.dep_no_last_obs < 0.5 * _rc.dep_no_last_exp and _rc.dep_no_last_p < 0.001)
 claim("Power: the smallest possible p (1/495) is above 0.05/26, which a lone change would need under Benjamini-Hochberg", 1 / 495 > 0.05 / 26)
+
+# --- wording corrected in v3.19 ------------------------------------------------------------------------
+_ts = t("temporal_reach_seasons"); _ts = _ts[(_ts.direction == "money") & (_ts.variant == "all")].copy()
+_ts["excess"] = _ts.t_reach - _ts.null_reach
+
+
+def _reach(metric, net):
+    """Step of a reachability measure at the nine dates (Eq. 4)."""
+    y = _ts[_ts.net == net].set_index("season")[metric]
+    return pd.Series({d: (y[d] + y[d + 1] - y[d - 1] - y[d - 2]) / 2 for d in range(2016, 2025)})
+
+
+_rank = lambda metric, date: max(_reach(metric, n).abs().rank(ascending=False)[date] for n in ("baseline", "tracked", "balanced"))
+claim("App. C: at the Saudi date money's raw reach passes the screen, but not its excess over shuffled dates or its z-score; at Neymar's none does",
+      _rank("t_reach", 2023) <= 2 and tst_.loc[("money", "all", "t_reach", "Ronaldo"), "pct_change_reach"] >= 0.05
+      and _rank("excess", 2023) > 2 and _rank("z_reach", 2023) > 2
+      and all(_rank(m, 2017) > 2 for m in ("t_reach", "excess", "z_reach")))
+claim("App. C: shuffled dates give most of the rise in money's reach at the Saudi date, on every main set of clubs",
+      all(_reach("null_reach", n)[2023] > 0.5 * _reach("t_reach", n)[2023] for n in ("baseline", "tracked", "balanced")))
+_fd = t("did_fake_dates"); _fd = _fd[~_fd.real_event]
+claim("4.1: near premiums fell significantly at two of the four other dates, 2019/20 and 2021/22",
+      len(_fd) == 4 and set(_fd[_fd.p < 0.05].event_season) == {"19/20", "21/22"} and (_fd[_fd.p < 0.05].near_post < 0).all())
+_raw = TAB.parent / "data" / "raw" / "transfers.csv.gz"
+claim("3.1: the main dataset has 175,165 transfers, before the second source is added",
+      not _raw.exists() or len(pd.read_csv(_raw, usecols=["player_id"])) == 175165)
+claim("Table A1: the dataset leaves the fee of Ronaldo's move to Al-Nassr blank",
+      t("fact_check").set_index("item").filter(like="Al-Nassr (Jan 2023)", axis=0).dataset_eur_m.isna().all())
+
+# --- wording corrected in v3.20 ------------------------------------------------------------------------
+_st = t("shock_step_tests"); _sm = _st[_st.kind == "money"].set_index(["event", "metric"])
+claim("5: at Neymar's date the only money step in the top two on all clubs is the Gini, which is under 5%, so no money measure passes",
+      set(_sm.loc["Neymar"][_sm.loc["Neymar"].rank_of_9 <= 2].index) == {"gini_spending"} and abs(_sm.loc[("Neymar", "gini_spending"), "pct_change"]) < 0.05)
+claim("Table 6: Big-5 clubs' share of the money traced equals their share of all fees (to a point)",
+      re.search(r"\\NeyBigShare\}\{(.*?)\}", _numbers)[1] == re.search(r"\\AllBigShare\}\{(.*?)\}", _numbers)[1])
+claim("4.3: without Saudi clubs the rise at the Saudi date is second only to 2024/25",
+      _tex_num("NbNoSaNext") > _tex_num("AttNbNoSa") > _tex_num("NbNoSaAny"))
+claim("Abstract: from 2023/24 the Saudi betweenness ranks span 17th to 30th, all in the bottom half of 32",
+      sorted(_lbs.betweenness_rank[[2023, 2024, 2025]]) == [17, 29, 30])
+if _raw.exists():
+    _r = pd.read_csv(_raw, usecols=["player_name", "transfer_date", "to_club_name", "transfer_fee"])
+    _r = _r[(_r.player_name == "Kylian Mbappé") & (_r.transfer_fee == 180e6)]
+    claim("5: the dataset dates Mbappé's 180m move to July 2018", len(_r) == 1 and _r.transfer_date.iloc[0].startswith("2018-07"), str(_r.values))
+if (TAB.parent / "data" / "processed" / "transfers_clean.csv.gz").exists():
+    from cascade import benchmark_sales, trace
+    from networks import load_clean
+    _d = load_clean()
+    _d = _d[0] if isinstance(_d, tuple) else _d
+    _pd = _d[_d.paid]; _sl = benchmark_sales(_pd, _d.date.max())
+    _ni = _sl.index[_sl.player_name.str.contains("Neymar") & (_sl.season == 2017)][0]; _n = _sl.loc[_ni]
+    _f = trace(_pd, int(_n.src), int(_n.dst), _n.fee, _n.date, seed_index=_ni); _f = _f[_f.hop > 0]
+    _all, _in = set(_f.receiver), set(_f[_d.season.loc[_f.idx].to_numpy() <= 2018].receiver)
+    claim("Table 4: most of the 231 clubs missing from the 141 were reached after the two seasons compared",
+          len(_all) == 231 and len(_all - _in) > 0.5 * (231 - 141), f"{len(_all)} {len(_in)}")
+
+# --- v3.22: the simpler version -------------------------------------------------------------------------
+_pr = t("saudi_prices").set_index(["period", "purchases_by"])
+_now, _bef = _pr.loc["2023/24-2025/26"], _pr.loc["2021/22-2022/23"]
+_same = "Saudi clubs against others, similar players"
+claim("4.2: Saudi clubs paid more than other buyers for similar players of other leagues (interval above 1)",
+      1 < _now.loc[_same, "lo"] < _now.loc[_same, "median_ratio"], _now.loc[_same].to_dict())
+claim("App C: the medians alone do not settle it (the Saudi interval covers the other buyers' median)",
+      _now.loc["Saudi clubs, from other leagues", "lo"] < _now.loc["Other clubs, from other leagues", "median_ratio"]
+      < _now.loc["Saudi clubs, from other leagues", "hi"])
+claim("App C: before the surge the same model already gives a rise, though its interval includes none",
+      _bef.loc[_same, "lo"] < 1 < _bef.loc[_same, "median_ratio"])
+_ra = t("rule_rate").set_index("null").drop("observed")
+claim("3.2: most random orders have a robust change at a date, and more so at one of our two events or both",
+      (_ra.any_at_an_event.astype(float) > 0.5).all() and (_ra.any_at_a_date.astype(float) > 0.5).all())
+_ex = t("exposed_clubs")
+_tw = _ex[(_ex.outcome == "two_way") & (((_ex.event == "Saudi") & (_ex.date == 2023)) | ((_ex.event == "Neymar") & (_ex.date == 2017)))]
+claim("App C: two-way trading of the clubs reached shows no clear difference at either event",
+      len(_tw) == 2 and (_tw.ci_low < 0).all() and (_tw.ci_high > 0).all(), str(_tw.values.tolist()))
+claim("3.1: most players without transfers were last seen before 2023/24",
+      _tex_num("GapOld") - 1 > 0.5 * _tex_num("GapAll"))
+claim("4.1: near premiums fell significantly at two of the four other dates", _tex_num("FakeNSig") == 2 and _tex_num("FakeN") == 4)
+claim("4.2: by leagues-only betweenness Saudi Arabia is far below its spending rank in every season from 2023/24",
+      all(int(re.search(r"\\%s\}\{(\d+)" % b, _numbers)[1]) >= 4 * int(re.search(r"\\%s\}\{(\d+)" % a, _numbers)[1])
+          for a, b in (("SauSpendRankTwoThree", "SaOnlyA"), ("SauSpendRankTwoFour", "SaOnlyB"), ("SauSpendRankTwoFive", "SaOnlyC"))))
+claim("4.2: Saudi Arabia has stayed in the top five by spending",
+      all(int(re.search(r"\\%s\}\{(\d+)" % a, _numbers)[1]) <= 5 for a in ("SauSpendRankTwoThree", "SauSpendRankTwoFour", "SauSpendRankTwoFive")))
+claim("4.2: without Saudi clubs money still links at least 99% of the pairs of other clubs that it linked before",
+      float(re.search(r"\\TiSauMonRange\}\{.*?--([\d.]+)", _numbers)[1]) <= 1.0)
+
+claim("App C: clubs with 2-4 partners supply most of the rise in local clustering, hubs most of that in transitivity",
+      _tex_num("CdLow") > 0.5 * _tex_num("CdTotal") and _tex_num("CdHubSau") > 0.5 * _tex_num("CdTransSau"))
+claim("4.2: removing the Saudi clubs changes the giant component about as much as removing similar clubs (|z| < 1)",
+      abs(_tex_num("RemZGiant")) < 1)
 
 # --- report --------------------------------------------------------------------------------------------
 w = max(len(r[1]) for r in results)

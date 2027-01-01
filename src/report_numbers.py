@@ -260,6 +260,7 @@ M.update(OnwardSauCI=f"{100 * bo.loc['Saudi Pro League', 'ci_low']:.0f}--{100 * 
          OnwardPLCI=f"{100 * bo.loc['Premier League', 'ci_low']:.0f}--{100 * bo.loc['Premier League', 'ci_high']:.0f}\\%")
 csn = t("cascade_sensitivity", index_col=0)
 M.update(CasPctMin=pctile(csn.percentile_reach.min()), CasPctMax=pctile(csn.percentile_reach.max()),
+         CasMonMin=pctile(csn.percentile_money.min()), CasMonMax=pctile(csn.percentile_money.max()),
          CasNConfigs=f0(len(csn)), CasMultMin=f2(csn.multiplier.min()), CasMultMax=f2(csn.multiplier.max()))
 fd = t("did_fake_dates", index_col=0)
 M.update(FakeSigCoef=sgn(fd.loc["21/22", "near_post"]), FakeSigP=f3(fd.loc["21/22", "p"]),
@@ -827,6 +828,18 @@ _runs = ["before", "main", "everyone", "main_long", "long"]
 _eq = t("equal_links").set_index(["metric", "date"])
 _eqs = t("equal_links_seasons").groupby("network").links.first()
 _rr = t("rule_rate").set_index("null").drop("observed").any_at_a_date
+_re = t("rule_rate").set_index("null").drop("observed").any_at_an_event.astype(float)
+_sp = t("saudi_prices").set_index(["period", "purchases_by"]).loc["2023/24-2025/26"]
+_sq = t("saudi_prices").set_index(["period", "purchases_by"]).loc["2021/22-2022/23"]
+_more = lambda r: (pct(r.median_ratio - 1), f"{pct(r.lo - 1)}--{pct(r.hi - 1)}" if r.lo >= 1 else f"{sgn(100 * (r.lo - 1), 0)}\\% to {sgn(100 * (r.hi - 1), 0)}\\%")
+_sim, _pre = (x.loc["Saudi clubs against others, similar players"] for x in (_sp, _sq))
+M.update(RuleEvent=f"{100 * _re.min():.0f}--{100 * _re.max():.0f}\\%",
+         PriceSa=f2(_sp.loc["Saudi clubs, from other leagues"].median_ratio),
+         PriceSaCI=f"{_sp.loc['Saudi clubs, from other leagues'].lo:.2f}--{_sp.loc['Saudi clubs, from other leagues'].hi:.2f}",
+         PriceSaN=f0(_sp.loc["Saudi clubs, from other leagues"].purchases),
+         PriceOth=f2(_sp.loc["Other clubs, from other leagues"].median_ratio),
+         PriceDom=f1(_sp.loc["Saudi clubs, from Saudi clubs"].median_ratio),
+         PriceSim=_more(_sim)[0], PriceSimCI=_more(_sim)[1], PriceSimPre=_more(_pre)[0], PriceSimPreCI=_more(_pre)[1])
 M.update(RuleOrders=f"{int(re.search(r'N_PERM = (\d+)', (ROOT / 'src' / 'rule_rate.py').read_text())[1]):,}",
          RuleRand=f"{100 * _rr.min():.0f}--{pct(_rr.max())}", EqLinks=f0(_eqs["baseline"]), EqLinksTracked=f0(_eqs["tracked"]), EqLinksFixed=f0(_eqs["balanced"]),
          EqDraws=re.search(r"N_DRAWS, N_NULL = (\d+)", (ROOT / "src" / "equal_links.py").read_text())[1])
@@ -920,7 +933,7 @@ def tex_escape(s):
 fc = t("fact_check")
 rows = []
 for _, r in fc.iterrows():
-    ds = "--" if pd.isna(r.dataset_eur_m) else f"\\euro{{}}{r.dataset_eur_m:g}m"
+    ds = ("blank" if "→" in r["item"] else "--") if pd.isna(r.dataset_eur_m) else f"\\euro{{}}{r.dataset_eur_m:g}m"
     rows.append(f"{tex_escape(r['item'])} & {ds} & {tex_escape(r.independent_report)} & {tex_escape(r.verdict)} \\\\")
 (OUT / "tab_fact_check.tex").write_text("\n".join(rows) + "\n\\bottomrule\n")
 
